@@ -7,8 +7,10 @@
 Соберите `main.tex` с помощью `latexmk`:
 
 ```powershell
-latexmk -pdf main.tex
+latexmk -pdf out/revision/main.tex
 ```
+
+Результат - в out/revision/main.pdf
 
 Для ручной сборки используйте XeLaTeX или pdfLaTeX с BibTeX согласно настройкам установленного класса журнала.
 
