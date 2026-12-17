@@ -1,0 +1,62 @@
+\documentclass{article}
+\pagestyle{empty}
+
+% Маленькая страница под рисунок, без standalone/geometry
+\pdfpagewidth=15cm
+\pdfpageheight=8cm
+\hoffset=-1in
+\voffset=-1in
+\oddsidemargin=0pt
+\topmargin=0pt
+\textwidth=15cm
+\textheight=8cm
+
+\usepackage{tikz}
+
+\begin{document}
+    \noindent
+    \begin{tikzpicture}[x=1.15cm, y=1.65cm]
+
+        % D_lock-in: заливка и синяя граница
+        \fill[blue!10] plot coordinates {LOCK_IN_PATH} -- cycle;
+        \draw[blue!80!black, thick] plot coordinates {LOCK_IN_PATH} -- cycle;
+
+        % B_{c*}: оранжевая заливка + штриховка через clip/foreach
+        \fill[orange!25] plot coordinates {LEVEL_POINTS} -- cycle;
+        \begin{scope}
+            \clip plot coordinates {LEVEL_POINTS} -- cycle;
+            \foreach \i in {-20,-19,...,20} {
+                \draw[orange!70!black, very thin] (-5, -5 + 0.4*\i) -- (5, 5 + 0.4*\i);
+            }
+        \end{scope}
+        \draw[orange!80!black, thick] plot coordinates {LEVEL_POINTS} -- cycle;
+
+        % Траектории внутри D_lock-in (без проскальзывания)
+        \draw[->, green!45!black, thick] plot[smooth] coordinates {TRAJ_1};
+        \draw[->, green!45!black, thick] plot[smooth] coordinates {TRAJ_2};
+        \draw[->, green!45!black, thick] plot[smooth] coordinates {TRAJ_3};
+
+        % Траектории снаружи D_lock-in (проскальзывание через ±pi)
+        \draw[->, violet, thick] plot[smooth] coordinates {TRAJ_4};
+        \draw[->, violet, thick] plot[smooth] coordinates {TRAJ_5};
+
+        % Границы полосы ±pi
+        \draw[dashed, gray!60] (-pi,-1.65) -- (-pi,1.65);
+        \draw[dashed, gray!60] ( pi,-1.65) -- ( pi,1.65);
+
+        % Оси
+        \draw[->, gray!70] (-4.6,0) -- (4.6,0) node[below right] {\(\theta\)};
+        \draw[->, gray!70] (0,-1.65) -- (0,1.65) node[above right] {\(x\)};
+
+        % Седла и устойчивое равновесие
+        \fill[black] (-pi,0) circle (1.5pt) node[below left] {\(S_-\)};
+        \fill[black] ( pi,0) circle (1.5pt) node[above right] {\(S_+\)};
+        \fill[black] (0,0) circle (1.5pt);
+
+        % Подписи
+        \node at (0.45,-0.22) {\(B_{c^*}\)};
+        \node[blue!80!black] at (2.45,-1.25) {\(D_{\mathrm{lock-in}}\)};
+        \node[anchor=south west] at (-4.45, 1.3) {\(B_{c^*}\subset D_{\mathrm{lock-in}}\)};
+
+    \end{tikzpicture}
+\end{document}

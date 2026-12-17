@@ -1,0 +1,88 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main_revision_8dec.aux
+The style file: ugost2008l.bst
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: tosend/bib/bib_full.bib
+I was expecting a `,' or a `}'---line 3992 of file tosend/bib/bib_full.bib
+ : 
+ : WNS-2009,
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+Unbalanced braces---line 9783 of file tosend/bib/bib_full.bib
+ : 
+ : }
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+I was expecting a `,' or a `}'---line 9851 of file tosend/bib/bib_full.bib
+ :  
+ :  year="2005"
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+Database file #2: tosend/bib/bib_full_rus.bib
+Database file #3: tosend/bib/bib_leonov.bib
+Database file #4: tosend/bib/bib_leonov_rus.bib
+Database file #5: tosend/bib/bib_pk.bib
+Repeated entry---line 13 of file tosend/bib/bib_pk.bib
+ : @book{Viterbi-1966
+ :                   ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 21 of file tosend/bib/bib_pk.bib
+ : @book{Gardner-2005-book
+ :                        ,
+I'm skipping whatever remains of this entry
+I was expecting a `,' or a `}'---line 48 of file tosend/bib/bib_pk.bib
+ :  
+ :  doi= {10.1007/s11071-025-11040-3}
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+Database file #6: tosend/bib/bib_pk_rus.bib
+You're missing a field name---line 38 of file tosend/bib/bib_pk_rus.bib
+ : 
+ : % language={russian},
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+You've used 20 entries,
+            5588 wiz_defined-function locations,
+            1735 strings with 18406 characters,
+and the built_in function-call counts, 8762 in all, are:
+= -- 1105
+> -- 188
+< -- 25
++ -- 71
+- -- 51
+* -- 534
+:= -- 869
+add.period$ -- 82
+call.type$ -- 20
+change.case$ -- 0
+chr.to.int$ -- 0
+cite$ -- 20
+duplicate$ -- 462
+empty$ -- 937
+format.name$ -- 51
+if$ -- 2347
+int.to.chr$ -- 0
+int.to.str$ -- 20
+missing$ -- 0
+newline$ -- 151
+num.names$ -- 20
+pop$ -- 127
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 381
+stack$ -- 0
+substring$ -- 488
+swap$ -- 366
+text.length$ -- 25
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 0
+while$ -- 61
+width$ -- 22
+write$ -- 338
+(There were 7 error messages)

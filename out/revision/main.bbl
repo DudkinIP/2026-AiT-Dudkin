@@ -1,0 +1,198 @@
+\begin{thebibliography}{10}
+\def\selectlanguageifdefined#1{
+\expandafter\ifx\csname date#1\endcsname\relax
+\else\selectlanguage{#1}\fi}
+\providecommand*{\href}[2]{{\small #2}}
+\providecommand*{\url}[1]{{\small #1}}
+\providecommand*{\BibUrl}[1]{\url{#1}}
+\providecommand{\BibAnnote}[1]{}
+\providecommand*{\BibEmph}[1]{#1}
+\ProvideTextCommandDefault{\cyrdash}{\iflanguage{russian}{\hbox
+  to.8em{--\hss--}}{\textemdash}}
+\providecommand*{\BibDash}{\ifdim\lastskip>0pt\unskip\nobreak\hskip.2em plus
+  0.1em\fi
+\cyrdash\hskip.2em plus 0.1em\ignorespaces}
+\renewcommand{\newblock}{\ignorespaces}
+
+\bibitem{ShakhgildyanL-1972-rus}
+\selectlanguageifdefined{russian}
+Шахгильдян~В.В. и Ляховкин~А.А. Системы
+  фазовой автоподстройки частоты. \BibDash
+\newblock Москва, СССР~: Связь, 1972.
+
+\bibitem{Viterbi-1966}
+\selectlanguageifdefined{english}
+Viterbi~A.J. Principles of Coherent Communications. \BibDash
+\newblock New York, NY, USA~: McGraw-Hill, 1966. \BibDash
+\newblock P.~321.
+
+\bibitem{LeonovS-2000-rus}
+\selectlanguageifdefined{russian}
+Леонов~Г.А. и Смирнова~В.Б. Математические
+  проблемы теории фазовой синхронизации.
+  \BibDash
+\newblock Наука, 2000.
+
+\bibitem{LurieP-1944-rus}
+\selectlanguageifdefined{russian}
+Лурье~А.И. и Постников~В.Н., К теории
+  устойчивости регулируемых систем~//
+  \BibEmph{Прикладная математика и механика}.
+  \BibDash
+\newblock 1944. \BibDash
+\newblock Т.~8, {№}~3. \BibDash
+\newblock {С.}~246--248.
+
+\bibitem{Popov-1961-rus}
+\selectlanguageifdefined{english}
+Попов~В.М., Об абсолютной устойчивости
+  нелинейных систем автоматического
+  регулирования~// \BibEmph{Автоматика и
+  телемеханика}. \BibDash
+\newblock 1961. \BibDash
+\newblock Vol.~22, no.~8. \BibDash
+\newblock P.~961--979.
+
+\bibitem{BakaevG-1965-rus}
+\selectlanguageifdefined{russian}
+Бакаев~Ю.Н. и Гуж~А.А., Оптимальный прием
+  сигналов частотной модуляции в условиях
+  эффекта Доплера~// \BibEmph{Радиотехника и
+  электроника}. \BibDash
+\newblock 1965. \BibDash
+\newblock Т.~10, {№}~1. \BibDash
+\newblock {С.}~175--196.
+
+\bibitem{GeligLY-1978-rus}
+\selectlanguageifdefined{russian}
+Гелиг~А.Х., Леонов~Г.А. и Якубович~В.А.
+  Устойчивость нелинейных систем с
+  неединственным состоянием равновесия.
+  \BibDash
+\newblock Москва, СССР~: Наука, 1978. \BibDash
+\newblock [English transl: Stability of Stationary Sets in Control Systems with
+  Discontinuous Nonlinearities, 2004, World Scientific].
+
+\bibitem{Leonov-2006-ARC-rus}
+\selectlanguageifdefined{russian}
+Леонов~Г.А., Фазовая синхронизация. Теория и
+  приложения~// \BibEmph{Автоматика и
+  телемеханика}. \BibDash
+\newblock 2006. \BibDash
+\newblock {№}~10. \BibDash
+\newblock {С.}~47--85. \BibDash
+\newblock [English transl.: Automation and Remote Control, vol. 67, no. 10, pp.
+  1573--1609, 2006].
+
+\bibitem{LeonovK-2014-book}
+\selectlanguageifdefined{english}
+Leonov~G.A. and Kuznetsov~N.V. Nonlinear Mathematical Models of Phase-Locked
+  Loops. Stability and Oscillations. \BibDash
+\newblock Cambridge, U.K.~: Cambridge Scientific Publishers, 2014.
+
+\bibitem{Gardner-2005-book}
+\selectlanguageifdefined{english}
+Gardner~F.M. Phaselock Techniques. \BibDash
+\newblock 3rd ed. \BibDash
+\newblock Hoboken, NJ, USA~: Wiley, 2005. \BibDash
+\newblock P.~550.
+
+\bibitem{KuznetsovLYY-2015-IFAC-Ranges}
+\selectlanguageifdefined{english}
+Kuznetsov~N.V., Leonov~G.A., Yuldashev~M.V., and Yuldashev~R.V., Rigorous
+  mathematical definitions of the hold-in and pull-in ranges for phase-locked
+  loops~//
+  \href{https://doi.org/10.1016/j.ifacol.2015.09.272}{\BibEmph{IFAC-PapersOnLine}}.
+  \BibDash
+\newblock 2015. \BibDash
+\newblock Vol.~48, no.~11. \BibDash
+\newblock P.~710--713.
+
+\bibitem{LeonovKYY-2015-TCAS}
+\selectlanguageifdefined{english}
+Leonov~G.A., Kuznetsov~N.V., Yuldashev~M.V., and Yuldashev~R.V., Hold-in,
+  pull-in, and lock-in ranges of {PLL} circuits: rigorous mathematical
+  definitions and limitations of classical theory~//
+  \href{https://doi.org/10.1109/TCSI.2015.2476295}{\BibEmph{IEEE Transactions
+  on Circuits and Systems--I: Regular Papers}}. \BibDash
+\newblock 2015. \BibDash
+\newblock Vol.~62, no.~10. \BibDash
+\newblock P.~2454--2464.
+
+\bibitem{KuznetsovLYY-2019-DAN-rus}
+\selectlanguageifdefined{russian}
+Кузнецов~Н.В., Лобачев~М.Ю., Юлдашев~М.В. и
+  Юлдашев~Р.В., О проблеме {Г}арднера для
+  систем управления фазовой
+  автоподстройкой частоты~// \BibEmph{Доклады
+  Академии наук}. \BibDash
+\newblock 2019. \BibDash
+\newblock Т. 489, {№}~6. \BibDash
+\newblock {С.}~541--544. \BibDash
+\newblock [English transl.: Doklady Mathematics, vol. 100, no. 3, pp. 568--570,
+  2019].
+
+\bibitem{KuznetsovLKKA-2025-ND}
+\selectlanguageifdefined{english}
+Kuznetsov~N.V., Lobachev~M.Y., Kudryashova~E.V., Kuznetsova~O.A., and
+  Arseniev~D.G., The {V}iterbi problem on coincidence of phase-locked loop
+  lock-in, pull-in, and hold-in ranges~//
+  \href{https://doi.org/10.1007/s11071-025-11040-3}{\BibEmph{Nonlinear
+  Dynamics}}. \BibDash
+\newblock 2025. \BibDash
+\newblock Vol. 113, no.~11. \BibDash
+\newblock P.~13771--13789.
+
+\bibitem{KuznetsovL-2025-IEEEAccess}
+\selectlanguageifdefined{english}
+Kuznetsov~N.V. and Lobachev~M.Y., Exact pull-in range and the hidden boundary
+  of global stability for {PLL}s with lead-lag filter~//
+  \href{https://doi.org/10.1109/ACCESS.2025.3573693}{\BibEmph{IEEE Access}}.
+  \BibDash
+\newblock 2025. \BibDash
+\newblock Vol.~13. \BibDash
+\newblock P.~94785--94821.
+
+\bibitem{BestKLYY-2016}
+\selectlanguageifdefined{english}
+Best~R.E., Kuznetsov~N.V., Leonov~G.A., Yuldashev~M.V., and Yuldashev~R.V.,
+  Tutorial on dynamic analysis of the {C}ostas loop~//
+  \href{https://doi.org/10.1016/j.arcontrol.2016.08.003}{\BibEmph{IFAC Annual
+  Reviews in Control}}. \BibDash
+\newblock 2016. \BibDash
+\newblock Vol.~42. \BibDash
+\newblock P.~27--49.
+
+\bibitem{KuznetsovLYYT-2023-TAC}
+\selectlanguageifdefined{english}
+Kuznetsov~N.V., Lobachev~M.Y., Yuldashev~M.V., Yuldashev~R.V., and
+  Tavazoei~M.S., The {G}ardner problem on the lock-in range of second-order
+  type 2 phase-locked loops~//
+  \href{https://doi.org/10.1109/TAC.2023.3277896}{\BibEmph{IEEE Transactions on
+  Automatic Control}}. \BibDash
+\newblock 2023. \BibDash
+\newblock Vol.~68, no.~12. \BibDash
+\newblock P.~7436--7450.
+
+\bibitem{AbramovichL-1978-rus}
+\selectlanguageifdefined{russian}
+Абрамович~С.М. и Леонов~Г.А., Об
+  аппроксимации полос захвата в системах
+  фазовой автоподстройки~//
+  \BibEmph{Радиотехника и электроника}. \BibDash
+\newblock 1978. \BibDash
+\newblock Т.~23, {№}~10. \BibDash
+\newblock {С.}~2177--2183. \BibDash
+\newblock [English transl.: Radio Engineering and Electronic Physics, vol. 23,
+  no. 10, pp. 130--136, 1978].
+
+\bibitem{BarbashinK-1952-rus}
+\selectlanguageifdefined{russian}
+Барбашин~Е.А. и Красовский~Н.Н., Об
+  устойчивости движения в целом~// \BibEmph{ДАН
+  СССР}. \BibDash
+\newblock 1952. \BibDash
+\newblock Т.~86, {№}~3. \BibDash
+\newblock {С.}~453--456.
+
+\end{thebibliography}

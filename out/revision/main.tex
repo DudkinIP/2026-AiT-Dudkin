@@ -1,0 +1,785 @@
+\documentclass[12pt]{a&t}
+\usepackage{graphicx}
+\usepackage{cmap}
+\usepackage{amssymb}
+\usepackage[unicode,hidelinks]{hyperref}
+
+% Ссылки на приложения для журнального класса с командой \appendix{номер}.
+\makeatletter
+\newcommand{\labeledappendix}[2]{%
+	\appendix{#1}%
+	\phantomsection
+	\begingroup
+	\def\@currentlabel{#1}%
+	\label{#2}%
+	\endgroup
+}
+\makeatother
+\begin{document}  %%%!!!
+
+	\year{2026}
+	\title{ОЦЕНКИ ПОЛОСЫ ЗАХВАТА И ПОЛОСЫ БЫСТРОГО ЗАХВАТА КУСОЧНО-ЛИНЕЙНОЙ СИСТЕМЫ ФАЗОВОЙ АВТОПОДСТРОЙКИ}%
+	\authors{И.П.~ДУДКИН (iliadudkin04@gmail.com)\\
+	(Санкт-Петербургский государственный университет, Санкт-Петербург),\\
+	Н.В.~КУЗНЕЦОВ, д-р~физ.-мат.~наук, член-корр.~РАН (n.v.kuznetsov@spbu.ru)\\
+	(Санкт-Петербургский государственный университет; Институт проблем машиноведения РАН, Санкт-Петербург),\\
+	М.Ю.~ЛОБАЧЕВ, канд.~физ.-мат.~наук (mlobachev64@gmail.com)\\
+	(Санкт-Петербургский государственный университет, Санкт-Петербург)}
+
+	\let\oldfootnote\footnote
+	\renewcommand{\footnote}[1]{}
+	\maketitle
+	\let\footnote\oldfootnote
+
+	\begin{abstract}
+		С помощью функции Ляпунова в форме Лурье--Постникова, построенной с использованием
+		процедуры Бакаева--Гужа, получены аналитические оценки полосы захвата и полосы
+		быстрого захвата системы фазовой автоподстройки частоты с пропорционально-интегрирующим
+		фильтром и кусочно-линейной характеристикой фазового детектора. Оценка полосы захвата
+		получена на основе теоремы Леонова о глобальной устойчивости в цилиндрическом фазовом
+		пространстве и сопоставлена с точным значением полосы захвата. Оценка полосы быстрого захвата получена путём анализа линий уровня той
+		же функции Ляпунова и сведена к нахождению единственного корня алгебраического
+		уравнения четвёртой степени на интервале $(0,1)$. Для обеих оценок построены диаграммы их зависимости от параметров системы
+		в сравнении с точными значениями.\\
+		\\
+		\textit{Ключевые слова:} фазовая автоподстройка частоты, полоса захвата, полоса
+		быстрого захвата, функция Ляпунова, кусочно-линейная характеристика, процедура
+		Бакаева--Гужа, глобальная устойчивость.
+	\end{abstract}
+
+	\section{Введение}
+
+	Системы фазовой автоподстройки частоты (ФАПЧ) являются одним из ключевых элементов
+	современных радиотехнических, телекоммуникационных и цифровых систем. Основная функция
+	ФАПЧ состоит в обеспечении синхронизации по фазе и частоте между входным сигналом и
+	выходом управляемого генератора; системы ФАПЧ широко применяются в задачах
+	восстановления несущей, демодуляции, генерации опорных частот, синхронизации тактовых
+	импульсов и подавления фазовых шумов в устройствах связи и обработки
+	сигналов~\cite{ShakhgildyanL-1972-rus,Viterbi-1966,LeonovS-2000-rus}.
+
+	Фундаментальные основы анализа нелинейных систем управления заложены в работе Лурье и
+	Постникова~\cite{LurieP-1944-rus}; дальнейшее развитие этих идей связано с частотным
+	критерием абсолютной устойчивости В.\,М.~Попова~\cite{Popov-1961-rus}. Поскольку фазовый
+	детектор ФАПЧ является нелинейным элементом, эти методы служат необходимым инструментом
+	исследования устойчивости подобных систем.
+
+	Одними из первых работ, посвящённых анализу процессов синхронизации, являются
+	исследования Бакаева и Гужа~\cite{BakaevG-1965-rus}, в которых рассматривается задача
+	оптимального приёма частотно-модулированных сигналов в условиях доплеровского сдвига
+	частоты. Авторы показывают, что для компенсации изменения частоты входного сигнала
+	могут использоваться системы фазовой синхронизации, и предлагают процедуру модификации
+	нелинейности~--- процедуру Бакаева--Гужа, которая используется при построении
+	периодической функции Ляпунова для систем с периодической нелинейностью и позволяет
+	устранить смещение характеристики фазового детектора. Подробное изложение этой процедуры
+	и построения функций Ляпунова для систем с периодической нелинейностью можно найти
+	в~\cite{GeligLY-1978-rus,Leonov-2006-ARC-rus,LeonovK-2014-book}.
+
+	Классические инженерные подходы к анализу ФАПЧ подробно изложены в монографии
+	Гарднера~\cite{Gardner-2005-book}, где вводится понятие полосы быстрого захвата
+	(lock-in range); при этом отмечается, что строгое математическое определение данной
+	характеристики представляет собой сложную задачу. Основы анализа систем фазовой
+	синхронизации с позиций теории нелинейных систем управления изложены в монографии
+	Леонова и Смирновой~\cite{LeonovS-2000-rus}.
+
+	В современных исследованиях теория ФАПЧ
+	получила развитие в работах Г.\,А.~Леонова, Н.\,В.~Кузнецова и их соавторов: в
+	работах~\cite{KuznetsovLYY-2015-IFAC-Ranges,LeonovKYY-2015-TCAS} введены математически
+	строгие определения полосы удержания, полосы захвата и полосы быстрого захвата и
+	показано, что классические инженерные определения этих диапазонов имеют ряд
+	ограничений; проблема существования полосы быстрого захвата (проблема Гарднера) и
+	методы её вычисления для различных моделей ФАПЧ рассматриваются
+	в~\cite{KuznetsovLYY-2019-DAN-rus}; условия, при которых диапазоны удержания, захвата и
+	быстрого захвата могут совпадать (проблема Витерби), исследуются
+	в~\cite{KuznetsovLKKA-2025-ND}. Явные аналитические выражения для точного значения
+	полосы захвата системы с пропорционально-интегрирующим (lead-lag) фильтром получены
+	в~\cite{KuznetsovL-2025-IEEEAccess}.
+
+	\textit{Полоса захвата} (pull-in range) характеризует максимальный диапазон разности частот $\omega_e^{\mathrm{free}}$ (разности частот эталонного генератора и свободно работающего,
+	то есть не охваченного обратной связью, подстраиваемого генератора), при котором система
+	является глобально устойчивой: из почти всех начальных
+	состояний траектория стремится к состоянию равновесия~\cite{KuznetsovLYY-2015-IFAC-Ranges}. Одним из инструментов
+	построения периодической функции Ляпунова служит процедура
+	Бакаева--Гужа~\cite{BakaevG-1965-rus}.
+
+	\textit{Полоса быстрого захвата} (lock-in range) описывает более сильное свойство: при
+	скачкообразном изменении частоты внутри полосы система должна восстановить
+	синхронизацию без проскальзывания цикла~\cite{KuznetsovLYY-2015-IFAC-Ranges}. Полоса
+	быстрого захвата всегда не шире полосы захвата и является практически важной
+	характеристикой, определяющей поведение системы при резких переходных процессах. Подход
+	к оценке полосы быстрого захвата через пересечение областей притяжения устойчивых
+	состояний равновесия рассматривается в~\cite{KuznetsovLYY-2019-DAN-rus}.
+
+	Для рассматриваемой в работе системы (пропорционально-интегрирующий фильтр и
+	кусочно-линейная характеристика фазового детектора) точное значение полосы захвата уже
+	известно~\cite{KuznetsovL-2025-IEEEAccess}. Точные аналитические выражения для полосы
+	быстрого захвата в литературе не приведены.
+	Цель настоящей работы~--- не уточнение известных значений, а демонстрация
+	техники получения оценок с помощью функции Ляпунова, построенной по процедуре
+	Бакаева--Гужа, и анализа её линий уровня. Эта техника применяется к системе, для которой
+	результаты допускают верификацию: полученная оценка полосы захвата сопоставляется с
+	точным значением. Та же техника применима и для других характеристик фазового детектора,
+	используемых на практике~\cite{Gardner-2005-book,LeonovK-2014-book}.
+
+	В работе последовательно получаются оценки полосы захвата и полосы быстрого захвата,
+	а также строятся диаграммы их зависимости от параметров системы.
+
+	\section{Математическая модель и постановка задачи} \label{sec:model}
+
+	Рассмотрим систему ФАПЧ, схема которой изображена на рис.~\ref{fig:pll_diagram}.
+	На вход схемы подаётся фаза $\theta_{\text{ref}}(t)$ сигнала эталонного генератора;
+	$\theta_{\mathrm{vco}}(t)$~--- фаза сигнала подстраиваемого генератора;
+	$\theta_e(t) = \theta_{\text{ref}}(t) - \theta_{\mathrm{vco}}(t)$~--- разность фаз
+	сигналов, которая подаётся на вход фазового детектора (PD)~--- нелинейного элемента управления, формирующего сигнал $\mathrm{pwl}(\theta_e, k)$. Функция $\mathrm{pwl}(\theta_e, k)$ называется кусочно-линейной характеристикой фазового детектора и задаётся следующим образом:
+	\begin{equation} \label{eq:pwl}
+		\mathrm{pwl}(\theta_e, k) =
+		\begin{cases}
+			k\theta_e - 2\pi k m, & -\dfrac{1}{k} + 2\pi m \leq \theta_e < \dfrac{1}{k} + 2\pi m, \\[6pt]
+			-\dfrac{1}{\pi-\frac{1}{k}}\theta_e + \dfrac{1}{\pi-\frac{1}{k}}(\pi + 2\pi m), &
+			\dfrac{1}{k} + 2\pi m \leq \theta_e < -\dfrac{1}{k} + 2\pi (m+1),
+		\end{cases}
+	\end{equation}
+	где $k > \dfrac{1}{\pi}$, $m \in \mathbb{Z}$.
+	Выход фазового детектора проходит через пропорционально-интегрирующий фильтр (Loop Filter)~--- линейный блок с передаточной
+	функцией $\dfrac{1 + \tau_2s}{1 + (\tau_1 + \tau_2)s}$ ($\tau_1 > 0, \tau_2 > 0$), начальным условием $x(0)$ и выходом $v_F(t)$. Далее сигнал $v_F(t)$ попадает в генератор, управляемый напряжением (VCO) - здесь сигнал умножается на коэффициент усиления $K_{\mathrm{vco}}$, складывается с собственной частотой генератора $\omega_{\mathrm{vco}}^{\mathrm{free}}$ и поступает на интегратор~--- линейный блок с передаточной функцией $\frac{1}{s}$ и начальным условием $\theta_{\mathrm{vco}}(0)$, на выходе которого формируется фаза $\theta_{\mathrm{vco}}(t)$.
+
+	\begin{figure}[!h]
+		\centering
+		\includegraphics[width=0.75\linewidth]{images/PLL-phase-model.pdf}
+		\caption{Схема ФАПЧ с пропорционально-интегрирующим фильтром и кусочно-линейной
+		характеристикой фазового детектора~\cite{KuznetsovL-2025-IEEEAccess}.}
+		\label{fig:pll_diagram}
+	\end{figure}
+
+	Обозначим через $\omega_{\mathrm{ref}}=\dot{\theta}_{\mathrm{ref}}(t)$ постоянную частоту эталонного генератора. Величина
+	\[
+		\omega_e^{\mathrm{free}}=\omega_{\mathrm{ref}}-\omega_{\mathrm{vco}}^{\mathrm{free}}
+	\]
+	называется разностью частот.
+
+	Представленная система ФАПЧ может быть записана следующей системой дифференциальных уравнений~\cite{KuznetsovL-2025-IEEEAccess}:
+	\begin{equation} \label{eq:system}
+		\begin{cases}
+			\dot{x} = -\frac{1}{\tau_1+\tau_2} x + \frac{\tau_1}{\tau_1+\tau_2}\, \mathrm{pwl}(\theta_e, k), \\[4pt]
+			\dot{\theta}_e = \omega_e^{\mathrm{free}} -K_{\mathrm{vco}} \left(\frac{1}{\tau_1+\tau_2} x
+			+ \frac{\tau_2}{\tau_1+\tau_2}\, \mathrm{pwl}(\theta_e, k) \right).
+		\end{cases}
+	\end{equation}
+
+	Обозначим через $\gamma=\omega_e^{\mathrm{free}}/K_{\mathrm{vco}}$ нормированную разность частот.
+	При $|\gamma|<1$ асимптотически устойчивые и седловые состояния равновесия системы~\eqref{eq:system} имеют вид
+	\begin{equation} \label{eq:equilibria}
+		\bigl(x^{\mathrm{st}}(\gamma),\ \theta_e^{\mathrm{st}}(\gamma)+2\pi m\bigr)
+		\quad\text{и}\quad
+		\bigl(x^{\mathrm{unst}}(\gamma),\ \theta_e^{\mathrm{unst}}(\gamma)+2\pi m\bigr),\qquad m\in\mathbb Z,
+	\end{equation}
+	где
+	\[
+		\begin{gathered}
+			x^{\mathrm{st}}(\gamma)=x^{\mathrm{unst}}(\gamma)=\tau_1\gamma,\\
+			\theta_e^{\mathrm{st}}(\gamma)=\frac{\gamma}{k},\qquad
+			\theta_e^{\mathrm{unst}}(\gamma)=\pi-\gamma\Bigl(\pi-\frac1k\Bigr).
+		\end{gathered}
+	\]
+
+	Общую координату $x$ состояний равновесия обозначим через $x^{\mathrm{eq}}(\gamma):=\tau_1\gamma$.
+
+	Приведём определения полосы удержания, полосы захвата и полосы быстрого захвата.
+
+	\begin{definition}[\cite{BestKLYY-2016, KuznetsovLYYT-2023-TAC, KuznetsovL-2025-IEEEAccess, LeonovKYY-2015-TCAS}]
+       \textit{Полосой удержания} называется максимальный симметричный интервал
+	   разностей частот $|\omega_e^{\mathrm{free}}| \in [0,\, \omega_h)$, такой что в
+	   системе~\eqref{eq:system} существует асимптотически устойчивое состояние
+	   равновесия, непрерывно меняющееся в фазовом пространстве при непрерывном
+	   изменении параметра $\omega_e^{\mathrm{free}}$ внутри интервала. Величина $\omega_h$
+	   называется \textit{частотой удержания}.
+	\end{definition}
+
+	\begin{definition}[\cite{BestKLYY-2016, KuznetsovLYYT-2023-TAC, KuznetsovL-2025-IEEEAccess, LeonovKYY-2015-TCAS}]
+       \textit{Полосой захвата} называется максимальный симметричный интервал
+	   разностей частот $|\omega_e^{\mathrm{free}}| \in [0,\, \omega_p)$ из полосы удержания,
+	   такой что из почти всех
+	   начальных состояний $(x(0),\theta_e(0))$ траектория системы~\eqref{eq:system}
+	   стремится к некоторому асимптотически устойчивому состоянию равновесия. Величина
+	   $\omega_p$ называется \textit{частотой захвата}.
+	\end{definition}
+
+	\begin{definition}[\cite{BestKLYY-2016, KuznetsovLYYT-2023-TAC, KuznetsovL-2025-IEEEAccess, LeonovKYY-2015-TCAS}] \label{def:lockin}
+		\textit{Полосой быстрого захвата} называется максимальный симметричный
+		интервал разностей частот $|\omega_e^{\mathrm{free}}| \in [0, \omega_l)$ из полосы захвата,
+		такой что система глобально устойчива при каждом фиксированном значении
+		$\omega_e^{\mathrm{free}}$ из интервала и, начиная из асимптотически устойчивого состояния равновесия, после любого
+		скачкообразного изменения $\omega_e^{\mathrm{free}}$ в пределах этого интервала система
+		приобретает новое асимптотически устойчивое состояние равновесия без проскальзывания
+		цикла, то есть
+		\[
+			\sup_{t>0} |\theta_e(0)-\theta_e(t)| < 2\pi.
+		\]
+		Величина $\omega_l$ называется \textit{частотой быстрого захвата}.
+	\end{definition}
+	Для системы~\eqref{eq:system} полоса удержания находится из условия $|\gamma| < 1$ и равна $[0; K_{\mathrm{vco}})$.
+	Основным результатом работы является получение оценки полосы
+	быстрого захвата системы~\eqref{eq:system} путём применения функции Ляпунова в форме Лурье--Постникова. Данная функция Ляпунова также позволяет получить оценку полосы захвата системы~\eqref{eq:system}.
+
+	\section{Нелинейный анализ системы}
+
+	Ввиду нечётности характеристики
+	$\mathrm{pwl}(\theta_e,k)$ замена $(x,\theta_e)\to(-x,-\theta_e)$ переводит
+	систему~\eqref{eq:system} с параметром $\gamma$ в систему с параметром $-\gamma$. Поэтому при исследовании глобальной устойчивости системы и вычислении значений функции Ляпунова достаточно рассматривать $\gamma\in[0,1)$.
+
+	\subsection{Оценка полосы захвата}
+
+	Методы получения оценок полосы захвата систем ФАПЧ с помощью частотных критериев устойчивости
+	были предложены в работах~\cite{GeligLY-1978-rus, AbramovichL-1978-rus} и развиты в серии работ~\cite{LeonovS-2000-rus, Leonov-2006-ARC-rus, LeonovK-2014-book}; в недавних работах получены точные выражения для полосы захвата
+	системы с пропорционально-интегрирующим фильтром~\cite{KuznetsovL-2025-IEEEAccess} и исследованы
+	условия совпадения полос удержания, захвата и быстрого захвата~\cite{KuznetsovLKKA-2025-ND}.
+
+	Для получения оценки полосы захвата будем пользоваться теоремой Леонова~--- обобщением теоремы Барбашина--Красовского~\cite{BarbashinK-1952-rus} о глобальной устойчивости на системы с цилиндрическим фазовым пространством. Для системы~\eqref{eq:system} теорема Леонова может быть сформулирована следующим образом: если существует непрерывная функция $V(x,\theta_e):\mathbb R^2\to\mathbb R$, для которой выполняются условия
+	\begin{itemize}
+		\item[(i)] $V(x,\theta_e + 2\pi) = V(x,\theta_e)$ для всех $(x,\theta_e)$;
+		\item[(ii)] $V(x,\theta_e) + \theta_e^2 \rightarrow +\infty$ при
+		$\|(x,\theta_e)\| \rightarrow \infty$;
+		\item[(iii)] для любого решения  $(x(t),\theta_e(t))$ системы функция $V(x(t),\theta_e(t))$
+		невозрастающая по $t$;
+		\item[(iv)] $V(x(t),\theta_e(t)) \equiv V((x(0), \theta_e(0))$ $\Rightarrow$ $(x(t),\theta_e(t))$ является состоянием
+		равновесия.
+	\end{itemize}
+	то система~\eqref{eq:system} глобально устойчива.
+
+
+	В настоящей работе строится и используется явный вид функции Ляпунова в форме Лурье--Постникова,
+	удовлетворяющей условиям теоремы Леонова для системы~\eqref{eq:system}:
+	\begin{equation} \label{eq:lyapunov}
+		\begin{aligned}
+			V(x,\theta_e) ={}& \frac{1}{2\tau_2}\,(x-\tau_1\gamma)^2
+			+ \frac{\tau_1+2\tau_2}{\tau_2K_{\mathrm{vco}}}\int\limits_0^{\theta_e}\bigl(\varphi(s)+\nu\,|\varphi(s)|\bigr)\,ds +\beta,
+		\end{aligned}
+	\end{equation}
+	где $\varphi(s)=\mathrm{pwl}(s,k)-\gamma$, $\nu=\nu_\gamma=-\frac{\int_0^{2\pi}\varphi(s)\,ds}{\int_0^{2\pi}|\varphi(s)|\,ds}=\frac{2\gamma}{1+\gamma^2}$~--- коэффициент Бакаева--Гужа, а константа
+	\begin{equation} \label{eq:beta}
+		\beta=\beta_\gamma=\frac{\gamma^{2}(1-|\gamma|)^{2}(\tau_{1}+2\tau_{2})}{2k\tau_{2}K_{\mathrm{vco}}(1+\gamma^{2})}
+	\end{equation}
+	выбирается из условия
+	\begin{equation} \label{eq:lyapunov_norm}
+		V\bigl(x^{\mathrm{eq}}(\gamma),\theta_e^{\mathrm{st}}(\gamma)\bigr)=0.
+	\end{equation}
+	Сформулируем утверждение об оценке полосы захвата системы~\eqref{eq:system}.
+	\begin{statement}[{(Оценка полосы захвата)}] \label{thm:pullin}
+		Для полосы захвата системы~\eqref{eq:system} с пропорционально-интегрирующим
+		фильтром и кусочно-линейной характеристикой фазового
+		детектора~\eqref{eq:pwl} при любом $k>1/\pi$ верна оценка
+		\begin{equation} \label{eq:pullin_estimate}
+			[0,\omega_p) \supset \left[0,\; K_{\mathrm{vco}}\sqrt{\frac{\tau_2}{\tau_1+\tau_2}}\right),
+			\qquad \tau_1>0,\quad \tau_2>0.
+		\end{equation}
+	\end{statement}
+
+	Оценка~\eqref{eq:pullin_estimate} получена в работе~\cite{AbramovichL-1978-rus} с помощью частотных методов.
+	В настоящей работе построена явная функция Ляпунова~\eqref{eq:lyapunov}, применение к которой теоремы Леонова даёт оценку~\eqref{eq:pullin_estimate}.
+	Производная этой функции в силу системы~\eqref{eq:system} имеет вид
+	\begin{equation} \label{eq:lyapunov_derivative}
+		\dot V=-\varphi^2(\theta_e)
+		+\frac{\tau_1+2\tau_2}{\tau_2K_{\mathrm{vco}}}\,\nu\,\dot\theta_e|\varphi(\theta_e)|
+		-\frac{\tau_1+\tau_2}{\tau_2K_{\mathrm{vco}}^2}\,\dot\theta_e^2.
+	\end{equation}
+	Вывод формулы~\eqref{eq:lyapunov_derivative} и проверка условий~(i)--(iv) теоремы Леонова приведены в приложении~\ref{app:pullin}.
+	На рис.~\ref{fig:bifurcation_pull_in} и~\ref{fig:pull_in_fixed_a} оценка $\sqrt{\tau_2/(\tau_1+\tau_2)}$ сопоставлена с точными значениями полосы захвата. При фиксированном $a$ оценка не зависит от $k$, поскольку коэффициент Бакаева--Гужа для рассматриваемой характеристики фазового детектора не зависит от этого параметра. Это обусловливает консервативность оценки для некоторых значений параметров системы.
+
+
+	\begin{figure}[!h]
+		\centering
+		\includegraphics[width=\linewidth]{images/bifurcation_2params_20260921_102103.pdf}
+		\caption{Зависимость нормированной частоты захвата $\omega_p/K_{\mathrm{vco}}$ от $\sigma=(\tau_1+\tau_2)K_{\mathrm{vco}}$ при $k=2/\pi$ и различных $a=\tau_2/(\tau_1+\tau_2)$. Сплошные линии~--- точные значения~\cite{KuznetsovL-2025-IEEEAccess}, штриховые~--- оценки $\sqrt a$ из утверждения~\ref{thm:pullin}.}
+		\label{fig:bifurcation_pull_in}
+	\end{figure}
+
+	\begin{figure}[!h]
+		\centering
+		\includegraphics[width=\linewidth]{code/output/pull_in_fixed_a_0p5.pdf}
+		\caption{Зависимость нормированной частоты захвата $\omega_p/K_{\mathrm{vco}}$ от $\sigma=(\tau_1+\tau_2)K_{\mathrm{vco}}$ при $a=0{,}5$ и разных $k$. Цветные сплошные линии~--- точные значения~\cite{KuznetsovL-2025-IEEEAccess}; чёрная штриховая линия~--- общая нижняя оценка $\sqrt a$ из утверждения~\ref{thm:pullin}.}
+		\label{fig:pull_in_fixed_a}
+	\end{figure}
+
+
+
+	\subsection{Оценка полосы быстрого захвата}
+
+	\begin{definition}[\cite{LeonovKYY-2015-TCAS,KuznetsovLYY-2019-DAN-rus}]\phantomsection\label{def:lockin_domain}
+       Для фиксированного $\omega_e^{\mathrm{free}}$ \textit{областью захвата без проскальзывания}
+	   $D_{\mathrm{lock\text{-}in}}(\omega_e^{\mathrm{free}})$ называется множество начальных состояний
+	   $(x(0),\theta_e(0))$, из которых траектория стремится к асимптотически устойчивому состоянию равновесия
+	   и выполняется условие отсутствия проскальзывания цикла
+	   $\sup_{t>0}|\theta_e(t)-\theta_e(0)|<2\pi$.
+	\end{definition}
+
+	Через области захвата без проскальзывания сформулируем равносильное определение
+	полосы быстрого захвата.
+	\begin{definition}[\cite{LeonovKYY-2015-TCAS,KuznetsovLYY-2019-DAN-rus}]\phantomsection\label{def:lockin_intersection}
+		Полосой быстрого захвата называется максимальный интервал
+		$|\omega_e^{\mathrm{free}}|\in[0,\omega_l)$, принадлежащий полосе захвата и такой, что
+		система глобально устойчива при каждом фиксированном
+		$\omega_e^{\mathrm{free}}\in(-\omega_l,\omega_l)$, а пересечение
+		\[
+		D_{\mathrm{lock\text{-}in}}((-\omega_l,\omega_l)):=
+		\bigcap_{|\omega_e^{\mathrm{free}}|<\omega_l}
+		D_{\mathrm{lock\text{-}in}}(\omega_e^{\mathrm{free}})
+		\]
+		содержит все асимптотически устойчивые состояния равновесия, отвечающие расстройкам
+		$|\omega_e^{\mathrm{free}}|<\omega_l$. Величина $\omega_l$ называется частотой быстрого захвата.
+	\end{definition}
+
+	Для каждого фиксированного $\gamma=\omega_e^{\mathrm{free}}/K_{\mathrm{vco}}$
+	обозначим соответствующую функцию Ляпунова~\eqref{eq:lyapunov} через $V_\gamma$.
+	Для оценки областей $D_{\mathrm{lock\text{-}in}}$ рассмотрим линии уровня
+	$V_\gamma=c$. Значение линии уровня в седловом состоянии обозначим через $c^*(\gamma)$:
+	\begin{equation} \label{eq:cstar}
+		c^*(\gamma)=V_\gamma\bigl(x^{\mathrm{eq}}(\gamma),\theta_e^{\mathrm{unst}}(\gamma)\bigr)
+		=\frac{\tau_1+2\tau_2}{\tau_2K_{\mathrm{vco}}}\,\frac{\pi(1-\gamma^2)^2}{2(1+\gamma^2)}.
+	\end{equation}
+	Следуя~\cite{KuznetsovLYY-2019-DAN-rus}, для фиксированной разности частот
+	$\omega_e^{\mathrm{free}}=K_{\mathrm{vco}}\gamma$ рассмотрим семейство вложенных областей,
+	содержащих устойчивое состояние равновесия:
+	\begin{equation} \label{eq:B}
+		B_c(\omega_e^{\mathrm{free}})=\bigl\{(x,\theta_e)\mid V_\gamma(x,\theta_e)<c,\
+		\theta_e^{\mathrm{unst}}(\gamma)-2\pi<\theta_e<\theta_e^{\mathrm{unst}}(\gamma)\bigr\},\qquad 0<c\le c^*(\gamma).
+	\end{equation}
+	\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.95\linewidth]{images/lock_in_inclusion.pdf}
+	\caption{Включение $B_{c^*}\subset D_{\mathrm{lock\text{-}in}}$ при $\tau_1=\tau_2=0{,}5$, $K_{\mathrm{vco}}=10$, $k=1{,}5$ и $\gamma=0$.}
+	\label{fig:B_in_D}
+	\end{figure}
+	При $|\gamma|<\sqrt a$ функция $V_\gamma$ не возрастает вдоль траекторий системы
+	(см. доказательство утверждения~\ref{thm:pullin}). Поэтому траектория, начавшаяся в области
+	$B_c(\omega_e^{\mathrm{free}})$, не покидает её и стремится к единственному содержащемуся в ней
+	устойчивому состоянию равновесия. С учётом ограничений на фазовую координату в определении
+	$B_c$ имеем
+	\begin{equation}\label{eq:B_in_D}
+		B_c(\omega_e^{\mathrm{free}})\subset D_{\mathrm{lock\text{-}in}}(\omega_e^{\mathrm{free}}).
+	\end{equation}
+	Включение~\eqref{eq:B_in_D} при $\gamma=0$ показано на рис.~\ref{fig:B_in_D}.
+
+	По утверждению~\ref{thm:pullin} разности частот с $|\gamma|<\sqrt a$ принадлежат
+	полосе захвата, поэтому будем искать оценку при $0<\bar\gamma\le\sqrt a$.
+	Согласно определению~\ref{def:lockin_intersection} и включению~\eqref{eq:B_in_D},
+	достаточно, чтобы пересечение окрестностей $B_{c^*}(K_{\mathrm{vco}}\gamma)$,
+	$|\gamma|<\bar\gamma$, содержало все устойчивые состояния равновесия.
+	В силу периодичности достаточно рассмотреть состояния равновесия с $m=0$
+	в~\eqref{eq:equilibria}.
+
+	Каждое рассматриваемое состояние равновесия должно принадлежать всем окрестностям
+	$B_{c^*}$. Иными словами, для любых $\gamma_1,\gamma_2\in(-\bar\gamma,\bar\gamma)$
+	должно выполняться
+	\[
+		\bigl(x^{\mathrm{eq}}(\gamma_1),\theta_e^{\mathrm{st}}(\gamma_1)\bigr)
+		\in B_{c^*}(K_{\mathrm{vco}}\gamma_2).
+	\]
+	По~\eqref{eq:B} для этой принадлежности достаточно проверить неравенство
+	\begin{equation} \label{eq:sym}
+		V_{\gamma_2}\bigl(x^{\mathrm{eq}}(\gamma_1),\theta_e^{\mathrm{st}}(\gamma_1)\bigr)<c^*(\gamma_2)
+	\end{equation}
+	для всех $\gamma_1,\gamma_2\in(-\bar\gamma,\bar\gamma)$.
+	Следующая лемма сводит его проверку к паре $\gamma_1=-\bar\gamma$,
+	$\gamma_2=\bar\gamma$.
+
+	\begin{lemma}\label{lem:worst}
+		Пусть для некоторого $\bar\gamma\in(0,\sqrt a]$ выполнено неравенство
+		\[
+			V_{\bar\gamma}\bigl(x^{\mathrm{eq}}(-\bar\gamma),\theta_e^{\mathrm{st}}(-\bar\gamma)\bigr)\le c^*(\bar\gamma).
+		\]
+		Тогда для любых $\gamma_1,\gamma_2\in(-\bar\gamma,\bar\gamma)$ выполнено
+		\[
+			V_{\gamma_2}\bigl(x^{\mathrm{eq}}(\gamma_1),\theta_e^{\mathrm{st}}(\gamma_1)\bigr)<c^*(\gamma_2).
+		\]
+	\end{lemma}
+
+	Доказательство леммы приведено в приложении~\ref{app:worst}.
+
+	Введём обозначения для параметров оценки полосы быстрого захвата:
+	\begin{equation}\label{eq:notation}
+		a=\frac{\tau_2}{\tau_1+\tau_2},\qquad
+		\sigma=(\tau_1+\tau_2)K_{\mathrm{vco}}.
+	\end{equation}
+	Сформулируем основной результат работы.
+	\begin{theorem}[{(Оценка полосы быстрого захвата)}] \label{thm:lockin}
+		Для полосы быстрого захвата $\omega_l$ системы~\eqref{eq:system} верна оценка
+		$[0,\omega_l) \supset [0,\,\omega_l^{\mathrm{est}})$, где
+		$\omega_l^{\mathrm{est}} = K_{\mathrm{vco}}\gamma_{\mathrm{l}}^{\mathrm{est}}$ и
+		$\gamma_{\mathrm{l}}^{\mathrm{est}} = \min\{\sqrt a,\ \gamma_{\mathrm{eq}}^{\mathrm{est}}\}$,
+		а $\gamma_{\mathrm{eq}}^{\mathrm{est}} \in (0,1)$~--- единственный корень уравнения
+		\begin{equation} \label{eq:quartic}
+			4k\sigma(1-a)^2\gamma^2(1+\gamma^2)
+			+4(a+1)\gamma^2(1-\gamma)^2
+			=\pi k(a+1)(1-\gamma^2)^2.
+		\end{equation}
+	\end{theorem}
+
+	\begin{proof}
+		В силу леммы~\ref{lem:worst} для получения оценки полосы
+		быстрого захвата достаточно найти наибольшее значение $\gamma\in(0,\sqrt a]$, при котором
+		выполнено неравенство
+		\[
+			V_\gamma\bigl(x^{\mathrm{eq}}(-\gamma),\theta_e^{\mathrm{st}}(-\gamma)\bigr)\le c^*(\gamma).
+		\]
+		Поскольку $\varphi(s)=ks-\gamma\le0$ на отрезке $[-\gamma/k,\gamma/k]$, имеем
+		\[
+			\int_{\gamma/k}^{-\gamma/k}\bigl(\varphi(s)+\nu|\varphi(s)|\bigr)\,ds
+			=(1-\nu)\int_{\gamma/k}^{-\gamma/k}(ks-\gamma)\,ds
+			=\frac{2\gamma^2(1-\gamma)^2}{k(1+\gamma^2)}.
+		\]
+		С учётом~\eqref{eq:lyapunov_norm} получаем
+		\[
+			V_\gamma\bigl(x^{\mathrm{eq}}(-\gamma),\theta_e^{\mathrm{st}}(-\gamma)\bigr)
+			=\frac{2\tau_1^2\gamma^2}{\tau_2}
+			+\frac{\tau_1+2\tau_2}{\tau_2K_{\mathrm{vco}}}\frac{2\gamma^2(\gamma-1)^2}{k(1+\gamma^2)}.
+		\]
+		Подставляя полученное выражение и значение $c^*(\gamma)$ из~\eqref{eq:cstar}
+		в рассматриваемое неравенство, получаем
+		\begin{equation} \label{eq:equa}
+			\frac{2\tau_1^2\gamma^2}{\tau_2}+\frac{\tau_1+2\tau_2}{\tau_2K_{\mathrm{vco}}}
+			\frac{2\gamma^2(\gamma-1)^2}{k(1+\gamma^2)}
+			\le\frac{\tau_1+2\tau_2}{\tau_2K_{\mathrm{vco}}}\frac{\pi(1-\gamma^2)^2}{2(1+\gamma^2)}.
+		\end{equation}
+		Используя параметры $a$ и $\sigma$, положим
+		\begin{equation} \label{eq:AMN}
+			A=\frac{(1-a)^2}{2a},\qquad M=4A=\frac{2(1-a)^2}{a}>0,\qquad N=\frac{a+1}{a\sigma}>0.
+		\end{equation}
+		Умножив обе части неравенства~\eqref{eq:equa} на $\dfrac{k(1+\gamma^2)}{\tau_1+\tau_2}>0$,
+		получаем неравенство $\Psi(\gamma)\le0$, где
+		\begin{equation}
+			\Psi(\gamma)=Mk\gamma^2(1+\gamma^2)+2N\gamma^2(\gamma-1)^2
+			-\frac{Nk\pi}{2}(1-\gamma^2)^2.
+		\end{equation}
+		Функция $\Psi$ непрерывна, $\Psi(0)=-Nk\pi/2<0$, $\Psi(1)=2Mk>0$.
+		По теореме Больцано--Коши на интервале $(0,1)$ существует хотя бы один корень
+		уравнения $\Psi(\gamma)=0$, равносильного~\eqref{eq:quartic}.
+
+		Покажем, что корень единствен. Имеем $\Psi'(\gamma)=\gamma p(\gamma)$, где
+		\begin{equation} \label{eq:p-quadratic}
+			p(\gamma)=P\gamma^2-Q\gamma+R,
+		\end{equation}
+		\[
+			P=4Mk+8N-2Nk\pi,\qquad Q=12N>0,\qquad R=2Mk+4N+2Nk\pi>0.
+		\]
+		Непосредственно проверяется, что $p(0)=R>0$ и $p(1)=6Mk>0$. Рассмотрим три случая.
+		\begin{enumerate}
+			\item При $P\le0$ функция $p$ убывает на интервале $(0,1)$, поэтому $p(\gamma)>0$.
+			\item При $P>0$ и $\gamma_0=Q/(2P)\ge1$ функция $p$ убывает на интервале $(0,1)$,
+			откуда также следует $p(\gamma)>0$.
+			\item При $P>0$ и $\gamma_0\in(0,1)$ минимум функции $p$ достигается в точке $\gamma_0$.
+			Поскольку $Q<2P$, имеем
+			\[
+				p(\gamma_0)=R-\frac{Q^2}{4P}>R-\frac{Q}{2}=2\bigl(Mk+N(\pi k-1)\bigr)>0.
+			\]
+		\end{enumerate}
+		Таким образом, $\Psi'(\gamma)>0$ при $\gamma\in(0,1)$, что обеспечивает единственность
+		корня $\gamma_{\mathrm{eq}}^{\mathrm{est}}$ уравнения $\Psi(\gamma)=0$.
+
+		В силу строгого возрастания функции $\Psi$ неравенство $\Psi(\gamma)\le0$ выполняется при
+		$0\le\gamma\le\gamma_{\mathrm{eq}}^{\mathrm{est}}$. Учитывая ограничение $\gamma\le\sqrt a$, получаем
+		\[
+			\gamma_{\mathrm{l}}^{\mathrm{est}}=\min\{\sqrt a,\gamma_{\mathrm{eq}}^{\mathrm{est}}\}.
+		\]
+		\hfill$\blacksquare$
+	\end{proof}
+
+	\begin{figure}[!h]
+		\centering
+		\includegraphics[width=1\linewidth]{images/lockin_exact_vs_estimate_20260929_200520.pdf}
+		\caption{Сравнение полученной оценки со значением полосы быстрого захвата, полученным путём численного интегрирования системы. Показана зависимость численного значения и оценки $\omega_l^{\mathrm{est}}/K_{\mathrm{vco}}=\gamma_{\mathrm{l}}^{\mathrm{est}}$
+			от $\sigma = K_{\mathrm{vco}}(\tau_1 + \tau_2)$ при различных значениях $a = \tau_2/(\tau_1+\tau_2)$
+			и $k=2/\pi$ (треугольная характеристика).}
+		\label{fig:bifurcation_lock_in}
+	\end{figure}
+
+	На рис.~\ref{fig:bifurcation_lock_in} приведена зависимость оценки $\omega_l^{\mathrm{est}}/K_{\mathrm{vco}}$ и численного
+	значения полосы быстрого захвата от параметров системы. Численное значение найдено как
+	наибольшее $\gamma$, при котором симметричный скачок разности частот $-\gamma\to\gamma$ из
+	устойчивого состояния равновесия не приводит к проскальзыванию цикла, то есть выполняется
+	$\sup_{t>0}|\theta_e(t)-\theta_e(0)|<2\pi$.
+
+	\section{Заключение}
+
+	В работе с помощью функции Ляпунова в форме Лурье--Постникова, построенной на основе
+	процедуры Бакаева--Гужа, получены аналитические оценки полосы захвата и полосы быстрого
+	захвата системы фазовой автоподстройки частоты с пропорционально-интегрирующим фильтром
+	и кусочно-линейной характеристикой фазового детектора.
+
+	Оценка полосы захвата (утверждение~\ref{thm:pullin}) получена на основе теоремы Леонова о
+	глобальной устойчивости в цилиндрическом фазовом пространстве и сопоставлена с точным
+	значением полосы захвата, известным из~\cite{KuznetsovL-2025-IEEEAccess}.
+
+	Для получения оценки полосы быстрого захвата (теорема~\ref{thm:lockin}) проведён
+	анализ линий уровня функции Ляпунова с использованием её значений в состояниях равновесия,
+	вычисленных аналитически. Полученное условие приводит к
+	алгебраическому уравнению четвёртой степени относительно $\gamma=\omega_e^{\mathrm{free}}/K_{\mathrm{vco}}$,
+	для которого доказаны существование и единственность корня на интервале $(0,1)$, что
+	обеспечивает корректность его численного нахождения для любых значений параметров
+	системы.
+
+	Полученные результаты могут быть использованы при анализе и проектировании систем ФАПЧ
+	с кусочно-линейными характеристиками фазовых детекторов. Развитый подход допускает
+	обобщение на другие классические характеристики фазового детектора.
+
+	\labeledappendix{1}{app:pullin}
+
+	\textit{Доказательство утверждения~\ref{thm:pullin}.}
+
+	\begin{proof}
+		Для получения оценки полосы захвата воспользуемся теоремой Леонова.
+		Функцию~\eqref{eq:lyapunov} запишем в виде
+		\begin{equation} \label{eq:lyapunov_x}
+			V(x,\theta_e)=U(x)+\varkappa_0\int_0^{\theta_e}\bigl(\varphi(s)+\nu|\varphi(s)|\bigr)ds+\beta,
+		\end{equation}
+		где
+		\[
+			U(x)=\eta(x-\tau_1\gamma)^2,\qquad
+			\eta=\frac{1}{2\tau_2},\qquad
+			\varkappa_0=\frac{\tau_1+2\tau_2}{\tau_2K_{\mathrm{vco}}}.
+		\]
+
+		Стандартная функция Ляпунова в форме Лурье--Постникова вида $U(x)+\varkappa_0\int_0^{\theta_e}\varphi(s)\,ds$
+		не удовлетворяет условию~(i) теоремы Леонова: при $\gamma\ne0$ функция $\varphi$
+		имеет ненулевое среднее на периоде ($\int_0^{2\pi}\varphi(s)\,ds=-2\pi\gamma$),
+		и интеграл не является периодической функцией $\theta_e$. Поэтому воспользуемся
+		процедурой Бакаева--Гужа~\cite{BakaevG-1965-rus,GeligLY-1978-rus,LeonovK-2014-book} и
+		возьмём в качестве нелинейности функцию
+		\[
+			\Phi(\theta_e)=\varphi(\theta_e)+\nu\,|\varphi(\theta_e)|,
+			\qquad
+			\nu=-\frac{\int_0^{2\pi}\varphi(s)\,ds}{\int_0^{2\pi}|\varphi(s)|\,ds}
+			=\frac{2\gamma}{1+\gamma^2},
+		\]
+		для которой $\int_0^{2\pi}\Phi(s)\,ds=0$.
+		\\
+		Проверим условия (i)--(ii) теоремы Леонова. Обозначим
+		$F(\theta_e)=\int_0^{\theta_e}\Phi(s)\,ds$.
+
+		\textit{(i)} В силу непрерывности и $2\pi$-периодичности характеристики
+		$\mathrm{pwl}(\theta_e,k)$ функция $\Phi$ также непрерывна и $2\pi$-периодична.
+		Поскольку её среднее на периоде равно нулю, функции $F$ и
+		$V$ непрерывны и $2\pi$-периодичны по $\theta_e$.
+
+		\textit{(ii)} Из указанных свойств следует ограниченность $F$.
+		Поэтому при фиксированной разности частот $\gamma$ существует константа $C_0>0$,
+		такая что $|\varkappa_0 F(\theta_e)+\beta|\le C_0$ для всех $\theta_e$. Тогда
+		\[
+			V(x,\theta_e)+\theta_e^2 \ge \eta(x-\tau_1\gamma)^2+\theta_e^2-C_0,
+		\]
+		а поскольку $\tau_1\gamma$ фиксировано и $\eta>0$, правая часть стремится к $+\infty$ при
+		$\|(x,\theta_e)\|\to\infty$, откуда и $V(x,\theta_e)+\theta_e^2\to+\infty$.
+		\\
+		Далее покажем, что выполнены условия (iii)--(iv) теоремы Леонова. Вдоль траектории с фиксированной разностью частот $\omega_e^{\mathrm{free}}$ величина $\beta$, заданная формулой~\eqref{eq:beta}, постоянна и не влияет на производную $\dot V$. Найдём производную
+		$V$ в силу системы~\eqref{eq:system}:
+		\begin{equation} \label{eq:vdot}
+			\dot{V} = 2\eta(x-\tau_1\gamma)\left(-\frac{x-\tau_1\gamma}{T} + \frac{\tau_1}{T}\varphi\right) + \varkappa_0\dot{\theta}_e\varphi
+			+ \varkappa_0\nu\dot{\theta_e}|\varphi|.
+		\end{equation}
+		Положим $\varepsilon_0 = \dfrac{T}{\tau_2 K_{\mathrm{vco}}^2}$ и покажем, что верно тождество
+		\begin{equation} \label{eq:ident}
+			2\eta(x-\tau_1\gamma)\left(-\frac{x-\tau_1\gamma}{T} + \frac{\tau_1}{T}\varphi\right) + \varkappa_0\dot{\theta}_e\varphi
+			+ \varepsilon_0\dot{\theta}_e^2 + \varphi^2 \equiv 0.
+		\end{equation}
+		Подставим в него $\dot\theta_e=-K_{\mathrm{vco}}\left(\dfrac{x-\tau_1\gamma}{T}+\dfrac{\tau_2}{T}\varphi\right)$
+		из~\eqref{eq:system}. Учитывая значения $\eta$ и $\varkappa_0$,
+		левая часть~\eqref{eq:ident} становится квадратичной формой от $(x-\tau_1\gamma,\varphi)$ с коэффициентами
+		\[
+			\begin{aligned}
+				&\text{при } (x-\tau_1\gamma)^2:\quad -\frac{2\eta}{T}+\frac{\varepsilon_0K_{\mathrm{vco}}^2}{T^2}
+				= -\frac{1}{\tau_2T}+\frac{1}{\tau_2T}=0,\\
+				&\text{при } (x-\tau_1\gamma)\varphi:\quad \frac{2\eta\tau_1}{T}-\frac{\varkappa_0K_{\mathrm{vco}}}{T}+\frac{2\varepsilon_0K_{\mathrm{vco}}^2\tau_2}{T^2}
+				= \frac{\tau_1}{\tau_2T}-\frac{\tau_1+2\tau_2}{\tau_2T}+\frac{2}{T}=0,\\
+				&\text{при } \varphi^2:\quad 1-\frac{\varkappa_0K_{\mathrm{vco}}\tau_2}{T}+\frac{\varepsilon_0K_{\mathrm{vco}}^2\tau_2^2}{T^2}
+				= 1-\frac{\tau_1+2\tau_2}{T}+\frac{\tau_2}{T}=0,
+			\end{aligned}
+		\]
+		то есть~\eqref{eq:ident} выполнено.
+		Вычитая~\eqref{eq:ident} из~\eqref{eq:vdot}, получаем
+		\begin{equation} \label{eq:vdot_Q}
+			\dot V = -\bigl(\varphi^2 - \varkappa_0\nu\,\dot\theta_e|\varphi| + \varepsilon_0\dot\theta_e^2\bigr)
+			= -\begin{pmatrix} |\varphi| \\ \dot\theta_e \end{pmatrix}^{\!T}
+			\begin{pmatrix}
+				1 & -\frac{\varkappa_0}{2}\nu \\
+				-\frac{\varkappa_0}{2}\nu & \varepsilon_0
+			\end{pmatrix}
+			\begin{pmatrix} |\varphi| \\ \dot\theta_e \end{pmatrix}.
+		\end{equation}
+		Условие~(iii) теоремы Леонова, то есть $\dot V\le0$, выполнено, если матрица в~\eqref{eq:vdot_Q}
+		положительно полуопределена, то есть
+		\begin{equation} \label{eq:neqq}
+			4\varepsilon_0 \ge \varkappa_0^2\nu^2
+			\;\Longleftrightarrow\;
+			\nu^2 \le \frac{4\tau_2(\tau_1+\tau_2)}{(\tau_1+2\tau_2)^2}
+			\;\Longleftrightarrow\;
+			\frac{|\gamma|}{1+\gamma^2} \le \rho,
+			\qquad
+			\rho = \frac{\sqrt{\tau_2(\tau_1+\tau_2)}}{\tau_1+2\tau_2}=\frac{\sqrt a}{1+a}.
+		\end{equation}
+		При $\gamma\in[0,1)$ имеем $|\gamma|=\gamma$, и неравенство $\rho\gamma^2-\gamma+\rho\ge0$
+		раскладывается на множители:
+		$\rho\gamma^2-\gamma+\rho=\rho(\gamma-\sqrt a)(\gamma-1/\sqrt a)$, поскольку
+		$\rho(1+a)/\sqrt a=1$. Так как $\gamma\in[0,1)$ и $1/\sqrt a>1$, второй множитель
+		отрицателен, и~\eqref{eq:neqq} равносильно условию
+		\begin{equation} \label{eq:condition}
+			|\gamma| \le \sqrt{a}
+			\qquad\Longleftrightarrow\qquad
+			\left|\frac{\omega_e^{\mathrm{free}}}{K_{\mathrm{vco}}}\right| \le \sqrt{\frac{\tau_2}{\tau_1+\tau_2}}.
+		\end{equation}
+
+		Проверим условие (iv) теоремы Леонова при $\gamma<\sqrt a$. В этом случае
+		неравенства~\eqref{eq:neqq} строгие, матрица в~\eqref{eq:vdot_Q} положительно определена,
+		и если $V\equiv V_0$ вдоль траектории, то $\dot V\equiv0$, откуда $\varphi(\theta_e(t))\equiv0$
+		и $\dot\theta_e(t)\equiv0$. Тогда из второго уравнения системы~\eqref{eq:system}
+		получаем $\dfrac{x(t)-\tau_1\gamma}{T}\equiv0$, откуда $x(t)\equiv\tau_1\gamma$~--- траектория
+		является состоянием равновесия, и условие~(iv) выполнено.
+
+		Таким образом, при $|\omega_e^{\mathrm{free}}| < K_{\mathrm{vco}}\sqrt{a}$ все условия
+		теоремы Леонова выполнены и система глобально устойчива. К седловым состояниям
+		равновесия стремятся только траектории, лежащие на их устойчивых сепаратрисах. Такие траектории образуют множество начальных состояний
+		нулевой меры. Таким образом, почти все траектории стремятся к асимптотически устойчивым состояниям
+		равновесия, как требует определение полосы захвата.
+		\hfill$\blacksquare$
+	\end{proof}
+
+	\labeledappendix{2}{app:worst}
+
+	\begin{proofoflemma}{\ref{lem:worst}}
+		Вычислим значение функции Ляпунова
+		\[
+			V_{\gamma_2}(\gamma_1)
+			:= V_{\gamma_2}\bigl(x^{\mathrm{eq}}(\gamma_1),\theta_e^{\mathrm{st}}(\gamma_1)\bigr).
+		\]
+		На промежутке между $\gamma_1/k$ и $\gamma_2/k$ имеем
+		$\mathrm{pwl}(s,k)-\gamma_2=ks-\gamma_2$. Используя~\eqref{eq:lyapunov_norm}, непосредственно получаем
+		\[
+			V_{\gamma_2}(\gamma_1)= (\tau_1+\tau_2)
+			\begin{cases}
+				\alpha_-(\gamma_2)\,(\gamma_1-\gamma_2)^2, & \gamma_1\le \gamma_2,\\[4pt]
+				\alpha_+(\gamma_2)\,(\gamma_1-\gamma_2)^2, & \gamma_1> \gamma_2,
+			\end{cases}
+		\]
+		где $A,N$ введены в~\eqref{eq:AMN} и
+		\[
+			\alpha_\pm(\gamma_2)=A+\frac{N}{2k}\bigl(1\pm\nu(\gamma_2)\bigr)>0
+		\]
+		(положительность следует из \(A>0\), \(N>0\), \(k>1/\pi\) и \(|\nu(\gamma_2)|<1\)).
+
+		Из симметрии \(V_{-\gamma}(x,\theta_e)=V_\gamma(-x,-\theta_e)\) и чётности \(c^*(\gamma)\) достаточно рассмотреть \(\gamma_2\in[0,\bar\gamma)\). При фиксированном \(\gamma_2\) функция \(V_{\gamma_2}(\gamma_1)\) убывает на \([-\bar\gamma,\gamma_2]\) и возрастает на \([\gamma_2,\bar\gamma]\). Следовательно, её максимум на отрезке \([-\bar\gamma,\bar\gamma]\) достигается на одном из концов, и достаточно проверить
+		\[
+			V_{\gamma_2}(-\bar\gamma)\le c^*(\gamma_2),
+			\qquad
+			V_{\gamma_2}(\bar\gamma)\le c^*(\gamma_2).
+		\]
+
+		Для \(\gamma_1=-\bar\gamma\) имеем
+		\[
+			V_{\gamma_2}(-\bar\gamma)= (\tau_1+\tau_2) \alpha_-(\gamma_2)\,(\bar\gamma+\gamma_2)^2.
+		\]
+		Неравенство \(V_{\gamma_2}(-\bar\gamma)\le c^*(\gamma_2)\) после подстановки
+		\[
+			\alpha_-(\gamma_2)=A+\frac{N}{2k}\Bigl(1-\frac{2\gamma_2}{1+\gamma_2^2}\Bigr),
+			\qquad
+			\frac{c^*(\gamma_2)}{\tau_1+\tau_2}=\frac{N\pi}{2}\frac{(1-\gamma_2^2)^2}{1+\gamma_2^2}
+		\]
+		сводится к \(E(\gamma_2)\ge0\), где
+		\[
+			E(\gamma_2)=\frac{N\pi}{2}\Bigl(\frac{1+\gamma_2}{\gamma_2+\bar\gamma}\Bigr)^2
+			-\frac{N}{2k}
+			-A\frac{1+\gamma_2^2}{(1-\gamma_2)^2}.
+		\]
+		Поскольку
+		\[
+			\frac{d}{d\gamma_2}
+			\Bigl(\frac{1+\gamma_2}{\gamma_2+\bar\gamma}\Bigr)^2
+			=\frac{2(1+\gamma_2)(\bar\gamma-1)}
+			{(\gamma_2+\bar\gamma)^3}<0,
+			\qquad 0\le\gamma_2\le\bar\gamma<1,
+		\]
+		и
+		\[
+			\frac{d}{d\gamma_2}\frac{1+\gamma_2^2}{(1-\gamma_2)^2}
+			=\frac{2(1+\gamma_2)}{(1-\gamma_2)^3}>0,
+		\]
+		оба переменных слагаемых функции $E$ строго убывают, откуда $E'(\gamma_2)<0$.
+		Из условия леммы следует, что $E(\bar\gamma)\ge0$.
+		В силу строгого убывания $E(\gamma_2)>E(\bar\gamma)\ge0$
+		для всех $\gamma_2\in[0,\bar\gamma)$, и первое неравенство выполнено строго.
+
+		Для \(\gamma_1=\bar\gamma\) имеем
+		\[
+			V_{\gamma_2}(\bar\gamma)= (\tau_1+\tau_2) \alpha_+(\gamma_2)\,(\bar\gamma-\gamma_2)^2.
+		\]
+		Покажем, что \(V_{\gamma_2}(\bar\gamma)\le V_{\gamma_2}(-\bar\gamma)\). Это эквивалентно
+		\[
+			\alpha_+(\gamma_2)(\bar\gamma-\gamma_2)^2\le\alpha_-(\gamma_2)(\bar\gamma+\gamma_2)^2.
+		\]
+		Так как \(0\le \gamma_2<\bar\gamma<1\), имеем \((\bar\gamma-\gamma_2)^2\le(\bar\gamma+\gamma_2)^2\), а также
+		\[
+			(\bar\gamma+\gamma_2)(1-\gamma_2)-(\bar\gamma-\gamma_2)(1+\gamma_2)=2\gamma_2(1-\bar\gamma)\ge0.
+		\]
+		Отсюда
+		\[
+			(\bar\gamma-\gamma_2)^2\bigl(1+\nu(\gamma_2)\bigr)
+			\le
+			(\bar\gamma+\gamma_2)^2\bigl(1-\nu(\gamma_2)\bigr).
+		\]
+		Умножая на положительные константы и добавляя слагаемое с \(A\), получаем требуемое неравенство.
+
+		Таким образом, оба неравенства выполнены, и
+		\[
+			V_{\gamma_2}(\gamma_1)<c^*(\gamma_2)
+		\]
+		для всех \(\gamma_1,\gamma_2\in(-\bar\gamma,\bar\gamma)\).
+		\hfill\(\blacksquare\)
+	\end{proofoflemma}
+	\bibliographystyle{ugost2008l}
+	\bibliography{tosend/bib/bib_full,tosend/bib/bib_full_rus,tosend/bib/bib_leonov,tosend/bib/bib_leonov_rus,tosend/bib/bib_pk,tosend/bib/bib_pk_rus}
+
+	\newpage
+	\AdditionalInformation{Дудкин Илья Павлович}{Санкт-Петербургский государственный
+	университет} {iliadudkin04@gmail.com;}
+
+	\AdditionalInformation{Кузнецов Николай Владимирович}{Санкт-Петербургский
+	государственный университет, математико-механический факультет, заведующий кафедрой;
+	Институт проблем машиноведения РАН; доктор физико-математических наук,
+		член-корреспондент РАН}{ n.v.kuznetsov@spbu.ru;}
+
+	\AdditionalInformation{Лобачев Михаил Юрьевич}{Санкт-Петербургский
+	государственный университет; кандидат физико-математических наук}{ mlobachev64@gmail.com.}
+
+	\section*{ОЦЕНКИ ПОЛОСЫ ЗАХВАТА И ПОЛОСЫ БЫСТРОГО ЗАХВАТА КУСОЧНО-ЛИНЕЙНОЙ СИСТЕМЫ ФАЗОВОЙ АВТОПОДСТРОЙКИ}
+
+	\begin{abstract}
+		С помощью функции Ляпунова в форме Лурье--Постникова, построенной с использованием
+		процедуры Бакаева--Гужа, получены аналитические оценки полосы захвата и полосы
+		быстрого захвата системы фазовой автоподстройки частоты с пропорционально-интегрирующим
+		фильтром и кусочно-линейной характеристикой фазового детектора. Оценка полосы захвата
+		получена на основе теоремы Леонова о глобальной устойчивости в цилиндрическом фазовом
+		пространстве и сопоставлена с точным значением полосы захвата. Оценка полосы быстрого захвата получена путём анализа линий уровня той
+		же функции Ляпунова и сведена к нахождению единственного корня алгебраического
+		уравнения четвёртой степени на интервале $(0,1)$. Для обеих оценок построены диаграммы их зависимости от параметров системы.\\
+		\\
+		\textit{Ключевые слова:} фазовая автоподстройка частоты, полоса захвата, полоса
+		быстрого захвата, функция Ляпунова, кусочно-линейная характеристика, процедура
+		Бакаева--Гужа, глобальная устойчивость.
+		\\
+		\\
+		\textit{Предпочтительный раздел журнала:} Нелинейные системы.
+	\end{abstract}
+
+	\section*{ESTIMATES OF THE PULL-IN RANGE AND THE LOCK-IN RANGE OF A PIECEWISE-LINEAR PHASE-LOCKED LOOP}
+
+	\begin{abstract}
+		Using a Lurie--Postnikov-type Lyapunov function constructed with the Bakaev--Guzh
+		procedure, this paper derives analytical estimates of the pull-in range and the
+		lock-in range for a phase-locked loop with a proportional-integrating (lead-lag)
+		filter and a piecewise-linear phase detector characteristic. The pull-in range
+		estimate is obtained from Leonov's theorem on global stability in a cylindrical
+		phase space and is compared with the exact pull-in range value. The lock-in range estimate is obtained by analyzing the level sets of
+		the same Lyapunov function and reduces to the unique root, on the interval $(0,1)$,
+		of a quartic algebraic equation. The obtained estimates are compared with the exact pull-in range and with numerically computed lock-in values for various system parameters.\\
+		\\
+		\textit{Keywords:} phase-locked loop, pull-in range, lock-in range, Lyapunov
+		function, piecewise-linear characteristic, Bakaev--Guzh procedure, global stability.
+	\end{abstract}
+
+\end{document}

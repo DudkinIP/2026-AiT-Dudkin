@@ -1,0 +1,19 @@
+Vdot identity residual: 0
+nu^2 PSD bound: 4*tau2*(tau1 + tau2)/(tau1 + 2*tau2)**2
+rho - sqrt(a)/(1+a): 0
+rho factor residual: 0
+rho(1+a)/sqrt(a): 1
+Bakayev-Guzh J: pi*(gamma**2 + 1)
+nu: 2*gamma/(gamma**2 + 1)
+Psi'/g - p residual: 0
+p(1) (expect 6Mk): 6*M*k
+I(theta_s) vs c*/kappa0 - zeta/kappa0 residual: 0
+I(-gamma/k): 3*gamma**2*(gamma - 1)**2/(2*k*(gamma**2 + 1))
+I(-gamma/k) expected: 3*gamma**2*(gamma - 1)**2/(2*k*(gamma**2 + 1))
+I(gamma/k)=I0: -gamma**2*(gamma - 1)**2/(2*k*(gamma**2 + 1))
+E term1 (factor (gamma_l-1)<0): pi*N*(gamma2 + 1)*(gamma_l - 1)/(gamma2 + gamma_l)**3
+E term2 simplified: 2*A*(gamma2**2 - gamma2*(gamma2 - 1) + 1)/(gamma2 - 1)**3
+E decr a=0.5 sigma=10 k=1.5: geq=0.46586 gl=0.46586 decr=True
+E decr a=0.2 sigma=1 k=0.6366: geq=0.586056 gl=0.447214 decr=True
+E decr a=0.8 sigma=100 k=3: geq=0.433966 gl=0.433966 decr=True
+E decr a=0.1 sigma=5 k=1: geq=0.360657 gl=0.316228 decr=True

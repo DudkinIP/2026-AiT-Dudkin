@@ -1,0 +1,97 @@
+--- /mnt/data/main.tex	2026-12-08 04:43:05.445405259 +0000
++++ /mnt/data/main_revision_01.tex	2026-12-08 04:48:22.697948924 +0000
+@@ -410,7 +410,7 @@
+ 
+ Тогда для любых $\gamma_1, \gamma_2 \in (-\gamma_{\mathrm{l}}^{\mathrm{est}},\gamma_{\mathrm{l}}^{\mathrm{est}})$ выполнено
+ \[
+-V_{\gamma_2}\bigl(x^{\mathrm{eq}}(\gamma_1),\,\theta_e^{\mathrm{eq}}(\gamma_1)\bigr)\leq c^*(\gamma_2).
++V_{\gamma_2}\bigl(x^{\mathrm{eq}}(\gamma_1),\,\theta_e^{\mathrm{eq}}(\gamma_1)\bigr)< c^*(\gamma_2).
+ \]
+ \end{lemma}
+ 
+@@ -450,9 +450,9 @@
+ 
+ В силу леммы~\ref{lem:worst} (доказательство приведено в приложении~5), для проверки 
+ условия~\eqref{eq:sym} для всех пар расстроек достаточно проверить его для наихудшего случая~--- 
+-симметричного скачка $\gamma \to -\gamma$. Поэтому найдём, при каких $\gamma\in(0,1)$ выполнено
++симметричного скачка $-\gamma \to \gamma$. Поэтому найдём, при каких $\gamma\in(0,1)$ выполнено условие леммы
+ \[
+-V_{\gamma}\bigl(x^{\mathrm{eq}}(-\gamma),\,\theta_e^{\mathrm{eq}}(-\gamma)\bigr) < c^*(\gamma).
++V_{\gamma}\bigl(x^{\mathrm{eq}}(-\gamma),\,\theta_e^{\mathrm{eq}}(-\gamma)\bigr) \le c^*(\gamma).
+ \]
+ Вычислим левое слагаемое, используя лемму~\ref{lem:integral} об интегральной части функции Ляпунова:
+ \[
+@@ -513,10 +513,17 @@
+ при $\gamma\in(0;1)$, и $\Psi$ строго возрастает на $(0;1)$. Вместе с $\Psi(0)<0<\Psi(1)$ это даёт
+ существование и единственность корня $\gamma_{\mathrm{eq}}^{\mathrm{est}}\in(0;1)$ уравнения~\eqref{eq:quartic}.
+ 
++Так как $\gamma_{\mathrm{l}}^{\mathrm{est}}=\min\{\sqrt a,\gamma_{\mathrm{eq}}^{\mathrm{est}}\}\le\gamma_{\mathrm{eq}}^{\mathrm{est}}$,
++из монотонности $\Psi$ следует $\Psi(\gamma_{\mathrm{l}}^{\mathrm{est}})\le0$.
++В силу положительности множителей $T$ и $k(1+\gamma^2)$ это означает, что при
++$\gamma=\gamma_{\mathrm{l}}^{\mathrm{est}}$ выполнено условие леммы~\ref{lem:worst}.
++По лемме неравенство~\eqref{eq:sym} выполнено строго для всех
++$\gamma_1,\gamma_2\in(-\gamma_{\mathrm{l}}^{\mathrm{est}},\gamma_{\mathrm{l}}^{\mathrm{est}})$,
++что доказывает заявленную оценку.
++
+ Ввиду строгой монотонности $\Psi$ на $(0,1)$ и разных знаков $\Psi$ на концах отрезка
+-$[0,1]$ корень $\gamma_{\mathrm{l}}^{\mathrm{est}}$ можно найти любым стандартным численным методом
+-поиска корня, например методом бисекции, сходимость которого обеспечивается
+-непрерывностью $\Psi$ и сменой знака на $[0,1]$.
++$[0,1]$ корень $\gamma_{\mathrm{eq}}^{\mathrm{est}}$ можно найти, например, методом бисекции,
++после чего вычислить $\gamma_{\mathrm{l}}^{\mathrm{est}}$.
+ \hfill$\blacksquare$
+ \end{proof}
+ 
+@@ -934,7 +941,7 @@
+ \]
+ (положительность следует из \(A>0\), \(N>0\), \(k>1/\pi\) и \(|\nu(\gamma_2)|<1\)).
+ 
+-Из симметрии \(V_{-\gamma}(x,\theta_e)=V_\gamma(-x,-\theta_e)\) и чётности \(c^*(\gamma)\) достаточно рассмотреть \(\gamma_2\in[0,\gamma_{\mathrm{l}}^{\mathrm{est}})\). При фиксированном \(\gamma_2\) функция \(V_{\gamma_2}(\gamma_1)\) убывает на \([-\gamma_{\mathrm{l}}^{\mathrm{est}},\gamma_2]\) и возрастает на \([\gamma_2,\gamma_{\mathrm{l}}^{\mathrm{est}}]\). Следовательно, её максимум на интервале \((-\gamma_{\mathrm{l}}^{\mathrm{est}},\gamma_{\mathrm{l}}^{\mathrm{est}})\) достигается на одном из концов, и достаточно проверить
++Из симметрии \(V_{-\gamma}(x,\theta_e)=V_\gamma(-x,-\theta_e)\) и чётности \(c^*(\gamma)\) достаточно рассмотреть \(\gamma_2\in[0,\gamma_{\mathrm{l}}^{\mathrm{est}})\). При фиксированном \(\gamma_2\) функция \(V_{\gamma_2}(\gamma_1)\) убывает на \([-\gamma_{\mathrm{l}}^{\mathrm{est}},\gamma_2]\) и возрастает на \([\gamma_2,\gamma_{\mathrm{l}}^{\mathrm{est}}]\). Следовательно, её максимум на отрезке \([-\gamma_{\mathrm{l}}^{\mathrm{est}},\gamma_{\mathrm{l}}^{\mathrm{est}}]\) достигается на одном из концов, и достаточно проверить
+ \[
+ V_{\gamma_2}(-\gamma_{\mathrm{l}}^{\mathrm{est}})\le c^*(\gamma_2),
+ \qquad
+@@ -945,7 +952,7 @@
+ \[
+ V_{\gamma_2}(-\gamma_{\mathrm{l}}^{\mathrm{est}})= T \alpha_-(\gamma_2)\,(\gamma_{\mathrm{l}}^{\mathrm{est}}+\gamma_2)^2.
+ \]
+-Неравенство \(V_{\gamma_2}(-\gamma_l)\le c^*(\gamma_2)\) после подстановки
++Неравенство \(V_{\gamma_2}(-\gamma_{\mathrm{l}}^{\mathrm{est}})\le c^*(\gamma_2)\) после подстановки
+ \[
+ \alpha_-(\gamma_2)=A+\frac{N}{2k}\Bigl(1-\frac{2\gamma_2}{1+\gamma_2^2}\Bigr),
+ \qquad
+@@ -953,11 +960,23 @@
+ \]
+ сводится к \(E(\gamma_2)\ge0\), где
+ \[
+-E(\gamma_2)=\frac{N\pi}{2}\Bigl(\frac{1+\gamma_2}{\gamma_2+\gamma_l}\Bigr)^2
++E(\gamma_2)=\frac{N\pi}{2}\Bigl(\frac{1+\gamma_2}{\gamma_2+\gamma_{\mathrm{l}}^{\mathrm{est}}}\Bigr)^2
+ -\frac{N}{2k}
+ -A\frac{1+\gamma_2^2}{(1-\gamma_2)^2}.
+ \]
+-Функция \(E(\gamma_2)\) строго убывает на \([0,\gamma_{\mathrm{l}}^{\mathrm{est}}]\). По определению \(\gamma_{\mathrm{eq}}^{\mathrm{est}}\) имеем \(E(\gamma_{\mathrm{eq}}^{\mathrm{est}})=0\), а так как \(\gamma_{\mathrm{l}}^{\mathrm{est}}=\min\{\sqrt a,\gamma_{\mathrm{eq}}^{\mathrm{est}}\}\le \gamma_{\mathrm{eq}}^{\mathrm{est}}\), то \(E(\gamma_{\mathrm{l}}^{\mathrm{est}})\ge0\). В силу убывания \(E(\gamma_2)\ge E(\gamma_{\mathrm{l}}^{\mathrm{est}})\ge0\) для всех \(\gamma_2\in[0,\gamma_{\mathrm{l}}^{\mathrm{est}})\), и первое неравенство выполнено.
++Из условия леммы следует, что \(E(\gamma_{\mathrm{l}}^{\mathrm{est}})\ge0\).
++Непосредственным дифференцированием получаем
++\[
++E'(\gamma_2)=
++\frac{N\pi(1+\gamma_2)(\gamma_{\mathrm{l}}^{\mathrm{est}}-1)}{(\gamma_2+\gamma_{\mathrm{l}}^{\mathrm{est}})^3}
++-\frac{2A(1+\gamma_2)}{(1-\gamma_2)^3}<0
++\]
++при \(0\le\gamma_2\le\gamma_{\mathrm{l}}^{\mathrm{est}}<1\). Следовательно, функция \(E\) строго убывает, и
++\[
++E(\gamma_2)>E(\gamma_{\mathrm{l}}^{\mathrm{est}})\ge0
++\qquad \text{при }0\le\gamma_2<\gamma_{\mathrm{l}}^{\mathrm{est}}.
++\]
++Таким образом, первое неравенство выполнено строго.
+ 
+ Для \(\gamma_1=\gamma_{\mathrm{l}}^{\mathrm{est}}\) имеем
+ \[
+@@ -979,7 +998,7 @@
+ \]
+ Умножая на положительные константы и добавляя слагаемое с \(A\), получаем требуемое неравенство.
+ 
+-Таким образом, оба неравенства выполнены, и
++Таким образом, оба граничных значения функции \(V_{\gamma_2}(\gamma_1)\) строго меньше \(c^*(\gamma_2)\). В силу указанной монотонности по \(\gamma_1\) и симметрии получаем
+ \[
+ V_{\gamma_2}(\gamma_1)<c^*(\gamma_2)
+ \]

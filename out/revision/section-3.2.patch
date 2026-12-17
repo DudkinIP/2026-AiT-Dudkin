@@ -1,0 +1,314 @@
+--- a/main.tex
++++ b/main.tex
+@@ -303,15 +303,17 @@
+ 
+ 	\subsection{Оценка полосы быстрого захвата}
+ 
+-	\begin{definition}[\cite{LeonovKYY-2015-TCAS}]
++	\begin{definition}[\cite{LeonovKYY-2015-TCAS,KuznetsovLYY-2019-DAN-rus}]\phantomsection\label{def:lockin_domain}
+        Для фиксированного $\omega_e^{\mathrm{free}}$ \textit{областью захвата без проскальзывания}
+ 	   $D_{\mathrm{lock\text{-}in}}(\omega_e^{\mathrm{free}})$ называется множество начальных состояний
+-	   $(x(0),\theta_e(0))$, для которых синхронизация происходит без проскальзывания цикла.
++	   $(x(0),\theta_e(0))$, из которых траектория стремится к асимптотически устойчивому состоянию равновесия
++	   и выполняется условие отсутствия проскальзывания цикла
++	   $\sup_{t>0}|\theta_e(t)-\theta_e(0)|<2\pi$.
+ 	\end{definition}
+ 
+-	С помощью областей захвата без проскальзывания определение~\ref{def:lockin}
+-	можно сформулировать эквивалентно следующим образом~\cite{BestKLYY-2016,KuznetsovLYYT-2023-TAC,KuznetsovL-2025-IEEEAccess,LeonovKYY-2015-TCAS}:
+-	\begin{definition}\label{def:lockin_intersection}
++	Через области захвата без проскальзывания сформулируем равносильное определение
++	полосы быстрого захвата.
++	\begin{definition}[\cite{LeonovKYY-2015-TCAS,KuznetsovLYY-2019-DAN-rus}]\phantomsection\label{def:lockin_intersection}
+ 		Полосой быстрого захвата называется максимальный интервал
+ 		$|\omega_e^{\mathrm{free}}|\in[0,\omega_l)$, принадлежащий полосе захвата и такой, что
+ 		система глобально устойчива при каждом фиксированном
+@@ -342,8 +344,8 @@
+ 	\end{equation}
+ 	\begin{figure}[!ht]
+ 	\centering
+-	\includegraphics[width=0.8\linewidth]{images/lock_in_inclusion.pdf}
+-	\caption{Область $B_{c^*}$ и устойчивые сепаратрисы соседних седел при $\tau_1=\tau_2=0{,}5$, $K_{\mathrm{vco}}=10$, $k=1{,}5$ и $\gamma=0$. Оранжевый контур соответствует уровню $V_0=c^*(0)$ и проходит через седла $S_-$ и $S_+$. Синие кривые получены интегрированием системы~\eqref{eq:system} назад по времени вдоль устойчивых ветвей этих седел. Чёрная точка обозначает устойчивое равновесие.}
++	\includegraphics[width=0.95\linewidth]{images/lock_in_inclusion.pdf}
++	\caption{Включение $B_{c^*}\subset D_{\mathrm{lock\text{-}in}}$ при $\tau_1=\tau_2=0{,}5$, $K_{\mathrm{vco}}=10$, $k=1{,}5$ и $\gamma=0$.}
+ 	\label{fig:B_in_D}
+ 	\end{figure}
+ 	При $|\gamma|<\sqrt a$ функция $V_\gamma$ не возрастает вдоль траекторий системы
+@@ -352,45 +354,35 @@
+ 	устойчивому состоянию равновесия. С учётом ограничений на фазовую координату в определении
+ 	$B_c$ имеем
+ 	\begin{equation}\label{eq:B_in_D}
+-		B_c(\omega_e^{\mathrm{free}})\subset D_{\mathrm{lock\text{-}in}}(\omega_e^{\mathrm{free}}),
+-	\end{equation}
+-	На рис.~\ref{fig:B_in_D} область $B_{c^*}$ показана вместе с устойчивыми сепаратрисами
+-	соседних седел. Сепаратрисы разделяют области притяжения, а включение
+-	\eqref{eq:B_in_D} следует из ограничения на изменение фазы внутри $B_c$.
+-
+-	Поэтому для $0<\omega\le K_{\mathrm{vco}}\sqrt a$ пересечение областей $B_{c^*}$ лежит
+-	в пересечении соответствующих областей $D_{\mathrm{lock\text{-}in}}$:
+-	\begin{equation}\label{eq:B_intersection_D}
+-		\bigcap_{|\omega_e^{\mathrm{free}}|<\omega}B_{c^*}(\omega_e^{\mathrm{free}})
+-		\subset
+-		\bigcap_{|\omega_e^{\mathrm{free}}|<\omega}D_{\mathrm{lock\text{-}in}}(\omega_e^{\mathrm{free}})
+-		=D_{\mathrm{lock\text{-}in}}((-\omega,\omega)).
+-	\end{equation}
+-	По определению~\ref{def:lockin_intersection}, чтобы получить оценку полосы быстрого захвата,
+-	достаточно проверить, что это пересечение содержит все асимптотически устойчивые состояния
+-	равновесия для $|\omega_e^{\mathrm{free}}|<\omega$. В силу $2\pi$-периодичности достаточно
+-	рассмотреть состояния с $m=0$ в~\eqref{eq:equilibria}.
+-	Пусть $\gamma_1$ и $\gamma_2$~--- нормированные разности частот до и после скачка
+-	соответственно. Для получения оценки полосы быстрого захвата достаточно, чтобы для любых
+-	$\gamma_1,\gamma_2\in(-\bar\gamma,\bar\gamma)$, где $\bar\gamma=\omega/K_{\mathrm{vco}}$,
+-	выполнялось условие
++		B_c(\omega_e^{\mathrm{free}})\subset D_{\mathrm{lock\text{-}in}}(\omega_e^{\mathrm{free}}).
++	\end{equation}
++	Включение~\eqref{eq:B_in_D} при $\gamma=0$ показано на рис.~\ref{fig:B_in_D}.
++
++	По утверждению~\ref{thm:pullin} разности частот с $|\gamma|<\sqrt a$ принадлежат
++	полосе захвата, поэтому будем искать оценку при $0<\bar\gamma\le\sqrt a$.
++	Согласно определению~\ref{def:lockin_intersection} и включению~\eqref{eq:B_in_D},
++	достаточно, чтобы пересечение окрестностей $B_{c^*}(K_{\mathrm{vco}}\gamma)$,
++	$|\gamma|<\bar\gamma$, содержало все устойчивые состояния равновесия.
++	В силу периодичности достаточно рассмотреть состояния равновесия с $m=0$
++	в~\eqref{eq:equilibria}.
++
++	Каждое рассматриваемое состояние равновесия должно принадлежать всем окрестностям
++	$B_{c^*}$. Иными словами, для любых $\gamma_1,\gamma_2\in(-\bar\gamma,\bar\gamma)$
++	должно выполняться
+ 	\[
+ 		\bigl(x^{\mathrm{eq}}(\gamma_1),\theta_e^{\mathrm{st}}(\gamma_1)\bigr)
+ 		\in B_{c^*}(K_{\mathrm{vco}}\gamma_2).
+ 	\]
+-	В этом случае пересечение построенных областей содержит все соответствующие устойчивые
+-	состояния равновесия с $m=0$.
+-	Из вида множества~\eqref{eq:B} и явных выражений для состояний равновесия следует,
+-	что достаточно проверить неравенство
++	По~\eqref{eq:B} для этой принадлежности достаточно проверить неравенство
+ 	\begin{equation} \label{eq:sym}
+ 		V_{\gamma_2}\bigl(x^{\mathrm{eq}}(\gamma_1),\theta_e^{\mathrm{st}}(\gamma_1)\bigr)<c^*(\gamma_2)
+ 	\end{equation}
+-	для всех указанных пар разности частот.
+-	Следующая лемма сводит проверку данного неравенства к рассмотрению симметричного скачка
+-	разности частот.
++	для всех $\gamma_1,\gamma_2\in(-\bar\gamma,\bar\gamma)$.
++	Следующая лемма сводит его проверку к паре $\gamma_1=-\bar\gamma$,
++	$\gamma_2=\bar\gamma$.
+ 
+ 	\begin{lemma}\label{lem:worst}
+-		Пусть для некоторого $\bar\gamma\in(0,1)$ выполнено неравенство
++		Пусть для некоторого $\bar\gamma\in(0,\sqrt a]$ выполнено неравенство
+ 		\[
+ 			V_{\bar\gamma}\bigl(x^{\mathrm{eq}}(-\bar\gamma),\theta_e^{\mathrm{st}}(-\bar\gamma)\bigr)\le c^*(\bar\gamma).
+ 		\]
+@@ -415,15 +407,14 @@
+ 		$\gamma_{\mathrm{l}}^{\mathrm{est}} = \min\{\sqrt a,\ \gamma_{\mathrm{eq}}^{\mathrm{est}}\}$,
+ 		а $\gamma_{\mathrm{eq}}^{\mathrm{est}} \in (0,1)$~--- единственный корень уравнения
+ 		\begin{equation} \label{eq:quartic}
+-			\frac{2(1-a)^2}{a}\,\gamma^2
+-			+ \frac{(a+1)}{a\sigma}\cdot\frac{2\gamma^2(\gamma-1)^2}{k(1+\gamma^2)}
+-			= \frac{(a+1)}{a\sigma}\cdot\frac{\pi(1-\gamma^2)^2}{2(1+\gamma^2)}
+-		\end{equation}
+-		(параметры $a$, $\sigma$ введены в~\eqref{eq:notation}).
++			4k\sigma(1-a)^2\gamma^2(1+\gamma^2)
++			+4(a+1)\gamma^2(1-\gamma)^2
++			=\pi k(a+1)(1-\gamma^2)^2.
++		\end{equation}
+ 	\end{theorem}
+ 
+ 	\begin{proof}
+-		В силу утверждения~\ref{thm:pullin} и леммы~\ref{lem:worst} для получения оценки полосы
++		В силу леммы~\ref{lem:worst} для получения оценки полосы
+ 		быстрого захвата достаточно найти наибольшее значение $\gamma\in(0,\sqrt a]$, при котором
+ 		выполнено неравенство
+ 		\[
+@@ -448,11 +439,11 @@
+ 			\frac{2\gamma^2(\gamma-1)^2}{k(1+\gamma^2)}
+ 			\le\frac{\tau_1+2\tau_2}{\tau_2K_{\mathrm{vco}}}\frac{\pi(1-\gamma^2)^2}{2(1+\gamma^2)}.
+ 		\end{equation}
+-		Учитывая введённые ранее обозначения $T,a,\sigma$, положим
++		Используя параметры $a$ и $\sigma$, положим
+ 		\begin{equation} \label{eq:AMN}
+ 			A=\frac{(1-a)^2}{2a},\qquad M=4A=\frac{2(1-a)^2}{a}>0,\qquad N=\frac{a+1}{a\sigma}>0.
+ 		\end{equation}
+-		Разделив обе части неравенства~\eqref{eq:equa} на $T$ и домножив на $k(1+\gamma^2)>0$,
++		Умножив обе части неравенства~\eqref{eq:equa} на $\dfrac{k(1+\gamma^2)}{\tau_1+\tau_2}>0$,
+ 		получаем неравенство $\Psi(\gamma)\le0$, где
+ 		\begin{equation}
+ 			\Psi(\gamma)=Mk\gamma^2(1+\gamma^2)+2N\gamma^2(\gamma-1)^2
+@@ -493,19 +484,6 @@
+ 
+ 	\begin{figure}[!h]
+ 		\centering
+-		\includegraphics[width=\linewidth]{images/jumps_phase_x_coords.pdf}
+-		\caption{Скачки разности частот $\gamma_1\to\gamma_2$ внутри полосы $|\gamma|<\gamma_l$ при
+-			$a=0{,}5$, $\sigma=10$, $k=1{,}5$ ($\gamma_l\approx0{,}466$): \textit{а}~--- $0\to0{,}5\gamma_l$,
+-			\textit{б}~--- $-0{,}5\gamma_l\to\gamma_l$, \textit{в}~--- $\gamma_l\to0$,
+-			\textit{г}~--- $-\gamma_l\to\gamma_l$. Синим закрашена область $B_{c^*}(K_{\mathrm{vco}}\gamma_2)$
+-			новой разности частот, оранжевым~--- область $B_{c^*}(K_{\mathrm{vco}}\gamma_1)$ прежней; серый
+-			отрезок~--- устойчивые состояния равновесия при $|\gamma|<\gamma_l$, чёрная линия~---
+-			траектория системы~\eqref{eq:system} после скачка.}
+-		\label{fig:jumps}
+-	\end{figure}
+-
+-	\begin{figure}[!h]
+-		\centering
+ 		\includegraphics[width=1\linewidth]{images/lockin_exact_vs_estimate_20260929_200520.pdf}
+ 		\caption{Сравнение полученной оценки со значением полосы быстрого захвата, полученным путём численного интегрирования системы. Показана зависимость численного значения и оценки $\omega_l^{\mathrm{est}}/K_{\mathrm{vco}}=\gamma_{\mathrm{l}}^{\mathrm{est}}$
+ 			от $\sigma = K_{\mathrm{vco}}(\tau_1 + \tau_2)$ при различных значениях $a = \tau_2/(\tau_1+\tau_2)$
+@@ -658,9 +636,7 @@
+ 		теоремы Леонова выполнены и система глобально устойчива. К седловым состояниям
+ 		равновесия стремятся только траектории, лежащие на их устойчивых сепаратрисах. Такие траектории образуют множество начальных состояний
+ 		нулевой меры. Таким образом, почти все траектории стремятся к асимптотически устойчивым состояниям
+-		равновесия, как требует определение полосы захвата. Отметим также, что $\sqrt a<1$, то есть
+-		оценка лежит внутри полосы удержания. Поскольку полоса
+-		захвата~--- полуоткрытый интервал $[0,\omega_p)$, отсюда следует $\omega_p\ge K_{\mathrm{vco}}\sqrt a$.
++		равновесия, как требует определение полосы захвата.
+ 		\hfill$\blacksquare$
+ 	\end{proof}
+ 
+@@ -675,7 +651,7 @@
+ 		На промежутке между $\gamma_1/k$ и $\gamma_2/k$ имеем
+ 		$\mathrm{pwl}(s,k)-\gamma_2=ks-\gamma_2$. Используя~\eqref{eq:lyapunov_norm}, непосредственно получаем
+ 		\[
+-			V_{\gamma_2}(\gamma_1)= T
++			V_{\gamma_2}(\gamma_1)= (\tau_1+\tau_2)
+ 			\begin{cases}
+ 				\alpha_-(\gamma_2)\,(\gamma_1-\gamma_2)^2, & \gamma_1\le \gamma_2,\\[4pt]
+ 				\alpha_+(\gamma_2)\,(\gamma_1-\gamma_2)^2, & \gamma_1> \gamma_2,
+@@ -696,13 +672,13 @@
+ 
+ 		Для \(\gamma_1=-\bar\gamma\) имеем
+ 		\[
+-			V_{\gamma_2}(-\bar\gamma)= T \alpha_-(\gamma_2)\,(\bar\gamma+\gamma_2)^2.
++			V_{\gamma_2}(-\bar\gamma)= (\tau_1+\tau_2) \alpha_-(\gamma_2)\,(\bar\gamma+\gamma_2)^2.
+ 		\]
+ 		Неравенство \(V_{\gamma_2}(-\bar\gamma)\le c^*(\gamma_2)\) после подстановки
+ 		\[
+ 			\alpha_-(\gamma_2)=A+\frac{N}{2k}\Bigl(1-\frac{2\gamma_2}{1+\gamma_2^2}\Bigr),
+ 			\qquad
+-			\frac{c^*(\gamma_2)}{T}=\frac{N\pi}{2}\frac{(1-\gamma_2^2)^2}{1+\gamma_2^2}
++			\frac{c^*(\gamma_2)}{\tau_1+\tau_2}=\frac{N\pi}{2}\frac{(1-\gamma_2^2)^2}{1+\gamma_2^2}
+ 		\]
+ 		сводится к \(E(\gamma_2)\ge0\), где
+ 		\[
+@@ -730,7 +706,7 @@
+ 
+ 		Для \(\gamma_1=\bar\gamma\) имеем
+ 		\[
+-			V_{\gamma_2}(\bar\gamma)= T \alpha_+(\gamma_2)\,(\bar\gamma-\gamma_2)^2.
++			V_{\gamma_2}(\bar\gamma)= (\tau_1+\tau_2) \alpha_+(\gamma_2)\,(\bar\gamma-\gamma_2)^2.
+ 		\]
+ 		Покажем, что \(V_{\gamma_2}(\bar\gamma)\le V_{\gamma_2}(-\bar\gamma)\). Это эквивалентно
+ 		\[
+--- a/images/lock_in_inclusion.tex
++++ b/images/lock_in_inclusion.tex
+@@ -1,16 +1,7 @@
+ \documentclass{article}
+ \pagestyle{empty}
+ 
+-% Маленькая страница под рисунок, без standalone/geometry
+-\pdfpagewidth=15cm
+-\pdfpageheight=8cm
+-\hoffset=-1in
+-\voffset=-1in
+-\oddsidemargin=0pt
+-\topmargin=0pt
+-\textwidth=15cm
+-\textheight=8cm
+-
++\usepackage[paperwidth=10.4cm,paperheight=6.7cm,margin=3mm,noheadfoot]{geometry}
+ \usepackage{tikz}
+ 
+ \begin{document}
+@@ -31,21 +22,12 @@
+         \end{scope}
+         \draw[orange!80!black, thick] plot coordinates {LEVEL_POINTS} -- cycle;
+ 
+-        % Траектории внутри D_lock-in (без проскальзывания)
+-        \draw[->, green!45!black, thick] plot[smooth] coordinates {TRAJ_1};
+-        \draw[->, green!45!black, thick] plot[smooth] coordinates {TRAJ_2};
+-        \draw[->, green!45!black, thick] plot[smooth] coordinates {TRAJ_3};
+-
+-        % Траектории снаружи D_lock-in (проскальзывание через ±pi)
+-        \draw[->, violet, thick] plot[smooth] coordinates {TRAJ_4};
+-        \draw[->, violet, thick] plot[smooth] coordinates {TRAJ_5};
+-
+         % Границы полосы ±pi
+         \draw[dashed, gray!60] (-pi,-1.65) -- (-pi,1.65);
+         \draw[dashed, gray!60] ( pi,-1.65) -- ( pi,1.65);
+ 
+         % Оси
+-        \draw[->, gray!70] (-4.6,0) -- (4.6,0) node[below right] {\(\theta\)};
++        \draw[->, gray!70] (-3.85,0) -- (3.85,0) node[below right] {\(\theta_e\)};
+         \draw[->, gray!70] (0,-1.65) -- (0,1.65) node[above right] {\(x\)};
+ 
+         % Седла и устойчивое равновесие
+@@ -55,8 +37,8 @@
+ 
+         % Подписи
+         \node at (0.45,-0.22) {\(B_{c^*}\)};
+-        \node[blue!80!black] at (2.45,-1.25) {\(D_{\mathrm{lock-in}}\)};
+-        \node[anchor=south west] at (-4.45, 1.3) {\(B_{c^*}\subset D_{\mathrm{lock-in}}\)};
++        \node[blue!80!black] at (-1.9,-0.8) {\(D_{\mathrm{lock-in}}\)};
++        \node[anchor=south west] at (-3.85, 1.25) {\(B_{c^*}\subset D_{\mathrm{lock-in}}\)};
+ 
+     \end{tikzpicture}
+ \end{document}
+\ No newline at end of file
+--- a/code/plot_lock_in_inclusion.py
++++ b/code/plot_lock_in_inclusion.py
+@@ -94,29 +94,6 @@
+     return top + [(theta, -x) for theta, x in reversed(top)]
+ 
+ 
+-def trajectory(theta0, x0, max_theta=4.3, stop_r=0.12, max_steps=40000):
+-    theta, x = theta0, x0
+-    pts = [(theta, x)]
+-    dt = 0.0005
+-
+-    for _ in range(max_steps):
+-        k1t, k1x = rhs(theta, x)
+-        k2t, k2x = rhs(theta + dt * k1t / 2, x + dt * k1x / 2)
+-        k3t, k3x = rhs(theta + dt * k2t / 2, x + dt * k2x / 2)
+-        k4t, k4x = rhs(theta + dt * k3t, x + dt * k3x)
+-        theta += dt * (k1t + 2 * k2t + 2 * k3t + k4t) / 6
+-        x += dt * (k1x + 2 * k2x + 2 * k3x + k4x) / 6
+-
+-        if abs(theta) > max_theta or math.hypot(theta, x) < stop_r:
+-            break
+-
+-        if len(pts) < 2 or math.hypot(theta - pts[-1][0], x - pts[-1][1]) > 0.04:
+-            pts.append((theta, x))
+-
+-    pts.append((theta, x))
+-    return pts
+-
+-
+ def coordinates(points):
+     return ' '.join(f'({theta:.5f},{x:.5f})' for theta, x in points)
+ 
+@@ -125,7 +102,7 @@
+     template = ROOT / 'images/lock_in_inclusion.tex'
+     source = template.read_text(encoding='utf-8')
+ 
+-    for token in ('LOCK_IN_PATH', 'TRAJ_1', 'TRAJ_2', 'TRAJ_3', 'TRAJ_4', 'TRAJ_5'):
++    for token in ('LOCK_IN_PATH', 'LEVEL_POINTS'):
+         if token not in source:
+             raise SystemExit(
+                 f"В {template} нет плейсхолдера {token}. "
+@@ -134,15 +111,6 @@
+ 
+     source = source.replace('LEVEL_POINTS', coordinates(level()))
+     source = source.replace('LOCK_IN_PATH', coordinates(lock_in_path()))
+-
+-    # Внутри D_lock-in (без проскальзывания)
+-    source = source.replace('TRAJ_1', coordinates(trajectory(-1.2, 0.25)))
+-    source = source.replace('TRAJ_2', coordinates(trajectory(1.2, -0.25)))
+-    source = source.replace('TRAJ_3', coordinates(trajectory(-2.3, 0.15)))
+-
+-    # Снаружи D_lock-in (проскальзывание через ±pi)
+-    source = source.replace('TRAJ_4', coordinates(trajectory(0.0, 1.35)))
+-    source = source.replace('TRAJ_5', coordinates(trajectory(0.0, -1.35)))
+ 
+     build = ROOT / 'out'
+     build.mkdir(exist_ok=True)

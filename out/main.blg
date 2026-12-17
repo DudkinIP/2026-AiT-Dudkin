@@ -1,0 +1,54 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: ugost2008l.bst
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: tosend/bib/bib_full.bib
+Database file #2: tosend/bib/bib_full_rus.bib
+Database file #3: tosend/bib/bib_leonov.bib
+Database file #4: tosend/bib/bib_leonov_rus.bib
+Database file #5: tosend/bib/bib_pk.bib
+Database file #6: tosend/bib/bib_pk_rus.bib
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+You've used 19 entries,
+            5588 wiz_defined-function locations,
+            1730 strings with 18121 characters,
+and the built_in function-call counts, 8312 in all, are:
+= -- 1043
+> -- 184
+< -- 23
++ -- 69
+- -- 50
+* -- 512
+:= -- 827
+add.period$ -- 77
+call.type$ -- 19
+change.case$ -- 0
+chr.to.int$ -- 0
+cite$ -- 19
+duplicate$ -- 438
+empty$ -- 891
+format.name$ -- 50
+if$ -- 2226
+int.to.chr$ -- 0
+int.to.str$ -- 19
+missing$ -- 0
+newline$ -- 143
+num.names$ -- 19
+pop$ -- 122
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 360
+stack$ -- 0
+substring$ -- 456
+swap$ -- 345
+text.length$ -- 23
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 0
+while$ -- 57
+width$ -- 21
+write$ -- 318
